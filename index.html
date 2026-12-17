@@ -4016,8 +4016,8 @@ function esRapReal(aka) {
 }
 /* Raperos que lo han jugado: su carrera actual se guarda en este navegador mientras juegan (una por rapero) */
 const JUG_KEY = 'tcb.jugaron';
-/* v121: tabla compartida. Cada rapero real que acepta publica su carrera (una por dispositivo) y todos los que abren el juego ven las de los demás (v139: en GitHub, más abajo).
-   Sin repositorio conectado la tabla es solo de este navegador. Lo que llega de otros es dato no confiable: se limpia antes de usarlo. */
+/* v121: tabla compartida. En el visor del artefacto (capacidad db) cada rapero real que acepta publica su carrera en jugaron/<su id> y todos los que abren la página ven las de los demás.
+   Sin db (copia descargada, sin sesión) la tabla es solo de este navegador. Lo que llega de otros es dato no confiable: se limpia antes de usarlo. */
 const JUG_NUBE = 'jugaron', JUG_MAX = 300;
 const NUBE = { db: null, uid: null, puede: true, ro: false, estado: 'sin', lista: [], v: 0, sig: '', pend: null, ms: 2500 };
 const lim = (v, n) => (typeof v === 'string' ? v.replace(/[<>&"'`]/g, '').slice(0, n) : '');
@@ -4031,65 +4031,22 @@ function nubeLimpia(x) {
 function nubeRender() {   // cuando llegan carreras nuevas, la Tabla se actualiza sola (sin tocar otra pantalla)
   clearTimeout(NUBE.r); NUBE.r = setTimeout(() => { try { if (U.screen === 'hub' && U.tab === 'tabla') render(); } catch (e) { /* sin DOM */ } }, 300);
 }
-/* v139: la tabla compartida vive en GitHub (ya no usa el sistema de Claude): un archivo JSON { id: carrera } en un repositorio.
-   Leerlo no pide nada si el repositorio es público; publicar tu carrera necesita un token (GH.token) con permiso de escritura solo sobre ese repositorio. Sin GH.repo la tabla es solo de este dispositivo. */
-const GH = { repo: '', rama: 'main', ruta: 'jugaron.json', token: '' };
-const ghApi = () => 'https://api.github.com/repos/' + GH.repo + '/contents/' + GH.ruta;
-const ghAut = () => Object.assign({ Accept: 'application/vnd.github+json' }, GH.token ? { Authorization: 'Bearer ' + GH.token } : {});
-const ghObj = d => (d && typeof d === 'object' && !Array.isArray(d) ? d : {});
-const ghErr = (st) => Object.assign(new Error('gh ' + st), { code: st === 401 || st === 403 ? 'invalid_argument' : 'gh' });
-async function ghLista() {   // lectura pública (sin token): el archivo del repositorio
-  const r = await fetch('https://raw.githubusercontent.com/' + GH.repo + '/' + GH.rama + '/' + GH.ruta + '?v=' + Math.floor(Date.now() / 60000));
-  if (r.status === 404) return {};
-  if (!r.ok) throw ghErr(r.status);
-  return ghObj(await r.json());
-}
-async function ghEscribe(cambia) {   // lee el archivo, aplica el cambio y lo guarda; si alguien publicó a la vez, lo repite
-  if (!GH.token) throw ghErr(401);
-  for (let i = 0; i < 3; i++) {
-    const r = await fetch(ghApi() + '?ref=' + encodeURIComponent(GH.rama), { headers: ghAut(), cache: 'no-store' });
-    let datos = {}, sha;
-    if (r.status !== 404) {
-      if (!r.ok) throw ghErr(r.status);
-      const j = await r.json(); sha = j.sha;
-      try { datos = ghObj(JSON.parse(decodeURIComponent(escape(atob(String(j.content).replace(/\s/g, '')))))); } catch (e) { /* archivo vacío o dañado */ }
-    }
-    cambia(datos);
-    const k = Object.keys(datos); if (k.length > JUG_MAX) k.sort((a, b) => ((datos[b] || {}).ts || 0) - ((datos[a] || {}).ts || 0)).slice(JUG_MAX).forEach(x => { delete datos[x]; });
-    const w = await fetch(ghApi(), { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, ghAut()), body: JSON.stringify({ message: 'tabla de raperos', branch: GH.rama, content: btoa(unescape(encodeURIComponent(JSON.stringify(datos)))), sha }) });
-    if (w.ok) return datos;
-    if (w.status !== 409 && w.status !== 422) throw ghErr(w.status);
-  }
-  throw new Error('gh conflicto');
-}
-function ghDb() {   // misma forma que usa el resto del juego: collection().doc(id).set/delete y collection().onSnapshot
-  let cb = null, ecb = null, t = null;
-  const emite = datos => { if (cb) cb({ docs: Object.values(ghObj(datos)).map(x => ({ data: () => x })), metadata: { fromCache: false } }); };
-  const lee = async () => { try { emite(await ghLista()); } catch (e) { if (ecb) ecb(e); } };
-  return { collection: () => ({
-    doc: id => ({ set: x => ghEscribe(d => { d[id] = x; }).then(emite), delete: () => ghEscribe(d => { delete d[id]; }).then(emite) }),
-    onSnapshot: (ok, err) => { cb = ok; ecb = err; lee(); clearInterval(t); t = setInterval(() => { if (typeof document === 'undefined' || document.visibilityState !== 'hidden') lee(); }, 90000); }
-  }) };
-}
-function ghUid() {   // id de este dispositivo: una carrera por dispositivo en la tabla
-  try {
-    let u = localStorage.getItem('tcb.uid');
-    if (!u || !/^[a-z0-9]{10,40}$/.test(u)) { u = Array.from({ length: 22 }, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join(''); localStorage.setItem('tcb.uid', u); }
-    return u;
-  } catch (e) { return null; }
-}
 async function nubeInit() {
   try {
-    if (NUBE.db || !GH.repo || typeof fetch !== 'function') return;   // sin repositorio la tabla queda en este dispositivo
-    NUBE.db = ghDb(); NUBE.estado = 'cargando'; NUBE.uid = ghUid(); NUBE.puede = !!GH.token;
+    const c = window.claude; if (NUBE.db) return;
+    if (!c || !c.use) { if ((NUBE.n = (NUBE.n || 0) + 1) < 12) setTimeout(nubeInit, 600); return; }   // el visor puede tardar en ofrecer claude.use
+    const [db, us] = await Promise.all([c.use('db'), c.use('user')]);
+    if (!db) return;
+    NUBE.db = db; NUBE.estado = 'cargando';
+    try { NUBE.uid = us ? await us.id() : null; NUBE.puede = us && us.can ? (await us.can('data.write')) !== false : true; } catch (e) { /* sin datos del visor */ }
     NUBE.t = setTimeout(() => { if (NUBE.estado === 'cargando') { NUBE.estado = 'lento'; nubeRender(); } }, 10000);
-    NUBE.db.collection(JUG_NUBE).onSnapshot(snap => {
+    db.collection(JUG_NUBE).onSnapshot(snap => {
       NUBE.lista = snap.docs.map(d => nubeLimpia(d.data())).filter(Boolean); NUBE.v++;
       if (!snap.metadata.fromCache) { NUBE.estado = 'ok'; clearTimeout(NUBE.t); }
       nubeRender();
     }, () => { NUBE.estado = 'error'; clearTimeout(NUBE.t); nubeRender(); });
     if (S && S.real && jugOk()) jugSube(jugLista().find(x => x.id === S.vs));   // la carrera en curso entra apenas hay conexión
-  } catch (e) { /* sin conexión: la tabla queda local */ }
+  } catch (e) { /* sin base de datos: la tabla queda local */ }
 }
 function jugSube(x) {   // una escritura por cambio real, juntando las ráfagas de guardar()
   try {
@@ -4103,7 +4060,7 @@ async function nubeEscribe() {
   if (NUBE.esc) { NUBE.w = setTimeout(nubeEscribe, NUBE.ms); return; }   // una escritura a la vez
   NUBE.esc = true; NUBE.pend = null;
   try { await NUBE.db.collection(JUG_NUBE).doc(NUBE.uid).set(x); NUBE.sig = JSON.stringify(Object.assign({}, x, { ts: 0 })); }
-  catch (e) { if (e && e.code === 'invalid_argument') { NUBE.ro = true; nubeRender(); } }   // sin permiso para escribir en GitHub: solo lectura
+  catch (e) { if (e && e.code === 'invalid_argument') { NUBE.ro = true; nubeRender(); } }   // este visor no puede escribir: solo lectura
   NUBE.esc = false;
 }
 function jugQuita() {   // «No»: sale de la tabla de este dispositivo y de la compartida
@@ -4112,10 +4069,10 @@ function jugQuita() {   // «No»: sale de la tabla de este dispositivo y de la 
   try { if (NUBE.db && NUBE.uid && NUBE.puede && !NUBE.ro) NUBE.db.collection(JUG_NUBE).doc(NUBE.uid).delete().catch(() => {}); } catch (e) { /* sin conexión */ }
 }
 const nubeNota = () => {
-  if (!NUBE.db) return '<p class="small mute">Esta tabla es solo de este dispositivo: la tabla compartida (GitHub) todavía no está conectada.</p>';
+  if (!NUBE.db) return '<p class="small mute">Esta tabla es solo de este dispositivo. Para ver las carreras de los demás hay que abrir el juego desde su página (con la sesión iniciada): la copia descargada no se conecta.</p>';
   if (NUBE.estado === 'error') return '<p class="small mute">No pude conectar con la tabla compartida ahora.</p>';
   const n = NUBE.lista.length;
-  return `<p class="small">Tabla compartida: ${NUBE.estado === 'ok' ? n + (n === 1 ? ' carrera' : ' carreras') + ' de raperos que lo juegan en la página' : NUBE.estado === 'lento' ? 'cargando… (la conexión está lenta)' : 'cargando…'}.${NUBE.ro || !NUBE.puede || !NUBE.uid ? ' <b>Solo lectura: ves a los demás, pero tu carrera no se publica en GitHub.</b>' : ''}</p>`;
+  return `<p class="small">Tabla compartida: ${NUBE.estado === 'ok' ? n + (n === 1 ? ' carrera' : ' carreras') + ' de raperos que lo juegan en la página' : NUBE.estado === 'lento' ? 'cargando… (la conexión está lenta)' : 'cargando…'}.${NUBE.ro || !NUBE.puede || !NUBE.uid ? ' <b>Tu acceso es de solo lectura: ves a los demás, pero tu carrera no se publica.</b> El dueño de la página debe darte acceso de Colaborador.' : ''}</p>`;
 };
 function jugLocal() { try { const l = JSON.parse(localStorage.getItem(JUG_KEY) || '[]'); return Array.isArray(l) ? l.filter(x => x && x.aka) : []; } catch (e) { return []; } }
 function jugLista() {
