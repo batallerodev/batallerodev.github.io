@@ -1,0 +1,69 @@
+# Tabla de raperos reales del juego.
+# Pásalo al repo como  .github/workflows/tabla.yml
+# Cuando alguien toca «Publicar mi carrera en GitHub» en el juego, se abre un issue "[tabla] NOMBRE" ya escrito.
+# Esta Action lo lee, actualiza jugaron.json (una fila por nombre) y cierra el issue. No necesita ninguna clave secreta.
+name: Tabla de raperos
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  tabla:
+    if: startsWith(github.event.issue.title, '[tabla] ')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Actualizar jugaron.json
+        env:
+          CUERPO: ${{ github.event.issue.body }}
+          AUTOR: ${{ github.event.issue.user.login }}
+          NUM: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > "$RUNNER_TEMP/tabla.js" <<'EOF'
+          const fs = require('fs');
+          const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+          const lim = (v, n) => (typeof v === 'string' ? v.replace(/[<>&"'`]/g, '').slice(0, n) : '');
+          const num = (v, a, b) => (Number.isFinite(v) ? Math.max(a, Math.min(b, Math.round(v))) : a);
+          const dn = s => { const [y, m, d] = s.split('-').map(Number); return y * 10000 + m * 100 + d; };
+          const fin = msg => { fs.writeFileSync(process.env.RUNNER_TEMP + '/res.txt', msg); process.exit(0); };
+          const guarda = t => fs.writeFileSync('jugaron.json', JSON.stringify(t));
+          const MAX = 300, POR_CUENTA = 3;
+          let c = {};
+          try { const m = String(process.env.CUERPO || '').match(/```json\s*([\s\S]*?)```/); c = JSON.parse(m ? m[1] : process.env.CUERPO); } catch (e) { fin('No entendí el contenido del issue, así que no cambié nada.'); }
+          const t = { v: 1, l: [] };
+          try { const j = JSON.parse(fs.readFileSync('jugaron.json', 'utf8')); t.l = Array.isArray(j) ? j : Array.isArray(j.l) ? j.l : []; } catch (e) { /* todavía no existe */ }
+          const yo = String(process.env.AUTOR || '').toLowerCase();
+          if (!yo) fin('No pude saber qué cuenta lo envió.');
+          if (c && c.op === 'quitar') {
+            const k = norm(c.aka), ex = k && t.l.find(y => norm(y.aka) === k);
+            if (!ex) fin('Ese rapero no estaba en la tabla.');
+            if (ex.gh && ex.gh !== yo) fin('Esa carrera la publicó otra cuenta de GitHub: solo esa cuenta puede quitarla.');
+            t.l = t.l.filter(y => norm(y.aka) !== k); guarda(t); fin('Listo: quité a ' + ex.aka + ' de la tabla.');
+          }
+          if (!(c && c.op === 'poner' && c.fila && typeof c.fila === 'object')) fin('El issue no traía una carrera válida, así que no cambié nada.');
+          const f = c.fila, aka = lim(f.aka, 40).trim(), k = norm(aka);
+          if (!k) fin('Falta el nombre del rapero.');
+          const ex = t.l.find(y => norm(y.aka) === k);
+          if (ex && ex.gh && ex.gh !== yo) fin('Ese nombre ya lo publicó otra cuenta de GitHub.');
+          if (!ex && t.l.filter(y => y.gh === yo).length >= POR_CUENTA) fin('Cada cuenta de GitHub puede publicar hasta ' + POR_CUENTA + ' raperos.');
+          const dOk = a => (Array.isArray(a) ? a.filter(s => typeof s === 'string' && /^\d{4}-\d{1,2}-\d{1,2}$/.test(s)) : []);
+          const d = [...new Set(dOk(ex && ex.d).concat(dOk(f.d)))].sort((a, b) => dn(a) - dn(b)).slice(-400);
+          const est = Array.isArray(f.est) ? f.est.filter(s => typeof s === 'string' && /^[a-z0-9_]{1,24}$/.test(s)).slice(0, 2) : [];
+          const fila = { id: lim(f.id, 60), aka, f: typeof f.f === 'string' ? f.f.replace(/[^\p{Extended_Pictographic}\p{Regional_Indicator}\u200d\ufe0f]/gu, '').slice(0, 16) : '', ciudad: lim(f.ciudad, 60), temp: num(f.temp, 0, 9999), edad: num(f.edad, 0, 150), respeto: num(f.respeto, 0, 99999), w: num(f.w, 0, 999999), l: num(f.l, 0, 999999), tit: num(f.tit, 0, 99999), or: typeof f.or === 'string' && /^[a-z]{3,20}$/.test(f.or) ? f.or : undefined, fin: !!f.fin, est: est.length ? est : undefined, pz: lim(f.pz, 60) || undefined, pc: lim(f.pc, 60) || undefined, d, ts: Date.now(), gh: yo };
+          t.l = t.l.filter(y => norm(y.aka) !== k).concat(fila).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, MAX);
+          guarda(t); fin('Listo: ' + aka + ' ya está en la tabla. Puede tardar unos minutos en verse en el juego.');
+          EOF
+          B=$(git rev-parse --abbrev-ref HEAD)
+          git config user.name "tabla-bot"; git config user.email "tabla-bot@users.noreply.github.com"
+          ok=0
+          for i in 1 2 3 4 5; do
+            node "$RUNNER_TEMP/tabla.js"
+            if [ -z "$(git status --porcelain jugaron.json)" ]; then ok=1; break; fi
+            git add jugaron.json && git commit -qm "tabla: issue #$NUM" && git push -q && ok=1 && break
+            git fetch -q origin && git reset -q --hard "origin/$B" && sleep $((RANDOM % 6 + 2))
+          done
+          [ "$ok" = 1 ] || echo "No pude guardar ahora, vuelve a intentarlo en unos minutos." > "$RUNNER_TEMP/res.txt"
+          gh issue close "$NUM" --comment "$(cat "$RUNNER_TEMP/res.txt")"
