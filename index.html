@@ -136,6 +136,54 @@ input::placeholder, textarea::placeholder { color: var(--mute); opacity: .8; }
 .c-stats div { text-align: center; }
 .c-stats b { display: block; font: 800 30px/1 var(--f-display); font-variant-numeric: tabular-nums; }
 .c-stats span { font: 600 10px var(--f-mono); letter-spacing: .1em; }
+.carta-w.rg-0 { --rf: linear-gradient(135deg, #7a7e87, #3a3d44); --rg: rgba(0,0,0,0); }
+.carta-w.rg-1 { --rf: linear-gradient(135deg, #8cf0a4, #1f8f4e); --rg: rgba(63,200,110,.38); }
+.carta-w.rg-2 { --rf: linear-gradient(135deg, #9fd2ff, #2468d6); --rg: rgba(70,150,255,.42); }
+.carta-w.rg-3 { --rf: linear-gradient(135deg, #dcb0ff, #7a2fd0); --rg: rgba(165,100,255,.48); }
+.carta-w.rg-4 { --rf: linear-gradient(135deg, #ffd98a, #ff6a2e 55%, #c8230f); --rg: rgba(255,120,50,.55); }
+.carta-w.rg-5 { --rf: linear-gradient(120deg, #8FE6F4, #F7A8D8, #F9E27A, #8FE6F4, #F7A8D8); --rg: rgba(247,168,216,.65); }
+.carta-w { filter: drop-shadow(5px 5px 0 var(--sh)) drop-shadow(0 0 9px var(--rg, rgba(0,0,0,0))); }
+/* v146: contorno según el rango (Respeto): el marco sigue el corte de las esquinas de la carta */
+.carta-o { position: relative; padding: 4px; background: var(--rf, linear-gradient(135deg, #7a7e87, #3a3d44)); clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px)); }
+.carta-o .carta { clip-path: polygon(0 0, calc(100% - 25.7px) 0, 100% 25.7px, 100% 100%, 25.7px 100%, 0 calc(100% - 25.7px)); }
+.rg-5 .carta-o { background-size: 300% 100%; animation: cfl 5s linear infinite; }
+@keyframes cfl { to { background-position: -300% 0; } }
+@media (prefers-reduced-motion: reduce) { .rg-5 .carta-o { animation: none; } }
+.c-top { display: flex; justify-content: space-between; align-items: center; font: 600 9px var(--f-mono); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 10px; opacity: .85; }
+.c-top b { font-weight: 800; }
+.c-stats .fu b::after { content: " ★"; font-size: 13px; vertical-align: 4px; }
+.c-stats i { display: block; height: 3px; margin: 4px 6px 0; background: var(--cl); }
+.c-stats u { display: block; height: 100%; background: var(--ct); }
+.c-rango { margin-top: 12px; padding-top: 10px; border-top: 2px solid var(--cl); }
+.c-rt { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.c-rt span { font: 600 10px var(--f-mono); letter-spacing: .16em; text-transform: uppercase; }
+.c-rt b { font: 800 17px/1 var(--f-display); text-transform: uppercase; letter-spacing: .03em; text-align: right; }
+.c-pips { display: flex; gap: 4px; margin-top: 7px; }
+.c-pips em { flex: 1; height: 6px; background: var(--cl); clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 100%, 4px 100%); }
+.c-pips em.on { background: var(--ct); }
+.c-rbar { height: 4px; margin-top: 6px; background: var(--cl); }
+.c-rbar u { display: block; height: 100%; background: var(--ct); }
+.c-rs { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font: 500 9px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.c-rec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 12px; padding-top: 10px; border-top: 2px solid var(--cl); text-align: center; }
+.c-rec b { display: block; font: 800 20px/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.c-rec span { display: block; margin-top: 3px; font: 600 8px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.c-ext { margin-top: 10px; font: 500 9px/1.5 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.carta-w.rg-0 { --gl: #dfe3ea; } .carta-w.rg-1 { --gl: #5cf08c; } .carta-w.rg-2 { --gl: #6db4ff; } .carta-w.rg-3 { --gl: #c58bff; } .carta-w.rg-4 { --gl: #ffa05a; } .carta-w.rg-5 { --gl: #fff; }
+/* v147: el contorno de la carta lleva luces que lo recorren, como las de las plazas (misma velocidad) */
+svg.pl-ring.cr { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 3; }
+svg.pl-ring polygon { fill: none; stroke: var(--gl, #fff); stroke-width: 2; animation: pl-corre var(--dur, 4s) linear infinite; animation-delay: var(--d, 0s); }
+svg.pl-ring polygon.r1 { stroke-opacity: .3; --o: 70px; }
+svg.pl-ring polygon.r2 { stroke-opacity: .6; --o: 42px; }
+svg.pl-ring polygon.r3 { --o: 20px; stroke: #fff; }
+@media (prefers-reduced-motion: reduce) { svg.pl-ring polygon { animation: none; } }
+.c-wr { margin-top: 12px; padding-top: 10px; border-top: 2px solid var(--cl); }
+.c-wt { display: flex; justify-content: space-between; align-items: baseline; }
+.c-wt span { font: 600 10px var(--f-mono); letter-spacing: .16em; text-transform: uppercase; }
+.c-wt b { font: 900 30px/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.c-wb { position: relative; height: 8px; margin-top: 6px; background: var(--cl); }
+.c-wb u { display: block; height: 100%; background: var(--ct); }
+.c-wb::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: var(--ct); opacity: .45; }
+.c-ws { display: flex; justify-content: space-between; margin-top: 4px; font: 500 9px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
 .camp-plaza { margin-top: 8px; background: #14151A; color: #F2C230; border: 2px solid #F2C230; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; text-align: center; }
 .camp-plaza b { font: 800 19px/1 var(--f-display); text-transform: uppercase; letter-spacing: .06em; }
 .camp-plaza span { font: 500 10px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.78); overflow-wrap: anywhere; }
@@ -2762,6 +2810,7 @@ let plRO = null;
 function plMide() {
   try {
     document.querySelectorAll('svg.pl-ring').forEach(sv => {
+      if (sv.classList.contains('cr')) return crMide(sv);
       const b = sv.parentNode, w = b.offsetWidth, h = b.offsetHeight; if (!w || !h) return;
       sv.setAttribute('width', w); sv.setAttribute('height', h);
       const rs = sv.querySelectorAll('rect'), P = 2 * (w - 6) + 2 * (h - 6) + 4 * Math.PI, half = P / 2;   // perímetro del rectángulo redondeado (radio 2)
@@ -2770,6 +2819,17 @@ function plMide() {
     });
   } catch (e) { /* sin DOM: nada que medir */ }
 }
+const CR_RING = '<svg class="pl-ring cr" aria-hidden="true" focusable="false"><polygon class="r1"/><polygon class="r2"/><polygon class="r3"/></svg>';
+function crMide(sv) {   // anillo de la carta: sigue el marco con las esquinas cortadas (28 px) a 2 px del borde
+  const b = sv.parentNode, w = b.offsetWidth, h = b.offsetHeight; if (!w || !h) return;
+  sv.setAttribute('width', w); sv.setAttribute('height', h);
+  const d = 2, k = 28 + d * (Math.SQRT2 - 1), pts = [[d, d], [w - k, d], [w - d, k], [w - d, h - d], [k, h - d], [d, h - k]];
+  const P = pts.reduce((a, p, i) => { const q = pts[(i + 1) % pts.length]; return a + Math.hypot(q[0] - p[0], q[1] - p[1]); }, 0), half = P / 2;
+  sv.querySelectorAll('polygon').forEach((r, i) => { r.setAttribute('points', pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')); r.setAttribute('stroke-dasharray', PL_LARGOS[i] + ' ' + (half - PL_LARGOS[i]).toFixed(1)); });
+  sv.style.setProperty('--half', half.toFixed(1) + 'px'); sv.style.setProperty('--dur', (half / PL_VEL).toFixed(3) + 's');
+}
+/* v147: la plaza más difícil de una ciudad (la última en el orden de dificultad; en Santiago, DEM battles) */
+const plazaDificil = cid => { try { const pl = plazas(cid); return pl.length ? pl.reduce((a, z) => (z.pos > a.pos ? z : a), pl[0]) : null; } catch (e) { return null; } };
 function plGlowAjusta() {
   plMide();
   try {
@@ -4228,17 +4288,29 @@ const U = {
 };
 
 /* ---------- Piezas ---------- */
+const rangoIdx = r => { let i = 0; RANGOS.forEach(([m], j) => { if (r >= m) i = j; }); return i; };
 function carta() {
   const o = ovrOf(S.stats), t = tierCarta(o), p = PAIS[S.pais], c = CIUDADES[S.ciudad];
   const orden = ['met', 'pun', 'flo', 'pes', 'res', 'act', 'mul', 'uni'];
-  return `<div class="carta-w"><div class="carta t-${t}">
+  /* v146: el contorno de la carta sigue el rango (Respeto) y la carta muestra más datos de la carrera */
+  const ri = rangoIdx(S.respeto), rn = RANGOS[ri][1], sig = RANGOS[ri + 1], rec = S.rec || { w: 0, l: 0 }, tot = rec.w + rec.l, pw = tot ? Math.round(rec.w / tot * 100) : 0;
+  const vals = orden.map(k => S.stats[k]), mx = orden[vals.indexOf(Math.max(...vals))], mn = orden[vals.indexOf(Math.min(...vals))], fts = [S.esp, S.esp2].filter(Boolean);
+  const arq = (estValido(S.estilo) || []).map(x => ARQ[x].n), pz = pzValida(S.plazaRep) ? S.plazaRep.n : '';
+  const ext = (S.stats[mx] > S.stats[mn] ? ['Mejor: ' + STAT[mx].n + ' ' + S.stats[mx], 'A mejorar: ' + STAT[mn].n + ' ' + S.stats[mn]] : []).concat(arq.length ? ['Estilo: ' + arq.join(' y ')] : [], pz ? ['Plaza: ' + pz] : []).map(esc).join(' · ');
+  return `<div class="carta-w rg-${ri}"><div class="carta-o"><div class="carta t-${t}">
+    <div class="c-top"><b>${esc(rn)}</b><span>Temp. ${S.temp}</span></div>
     <div class="c-head"><div class="c-ovr"><b>${o}</b><small>MEDIA</small></div>
       <div class="c-r"><span class="c-flag">${p.f}</span><span class="c-tier">${TIER_N[t]}</span></div></div>
     <div class="c-aka">${esc(S.aka)}</div>
     <div class="c-sub">Fuerte${S.esp2 ? 's' : ''} · ${S.fn && FUERTES_NUEVOS[S.fn] ? FUERTES_NUEVOS[S.fn].n + ' (' + STAT[S.esp].n + ')' : STAT[S.esp].n}${S.esp2 ? ' y ' + STAT[S.esp2].n : ''}<br>${esc(c.n)}, ${esc(p.n)}</div>
-    <div class="c-stats">${orden.map(k => `<div><b>${S.stats[k]}</b><span>${STAT[k].s}</span></div>`).join('')}</div>
+    <div class="c-stats">${orden.map(k => `<div${fts.includes(k) ? ' class="fu"' : ''}><b>${S.stats[k]}</b><span>${STAT[k].s}</span><i><u style="width:${S.stats[k]}%"></u></i></div>`).join('')}</div>
+    <div class="c-rango"><div class="c-rt"><span>Rango</span><b>${esc(rn)}</b></div><div class="c-pips">${RANGOS.map((r, i) => `<em${i <= ri ? ' class="on"' : ''}></em>`).join('')}</div>
+      <div class="c-rbar"><u style="width:${progRango()}%"></u></div><div class="c-rs"><span>Respeto ${S.respeto}</span><span>${sig ? 'Próximo: ' + esc(sig[1]) + ' (' + sig[0] + ')' : 'Rango máximo'}</span></div></div>
+    <div class="c-wr"><div class="c-wt"><span>Winrate</span><b>${tot ? pw + '%' : '—'}</b></div><div class="c-wb"><u style="width:${pw}%"></u></div><div class="c-ws"><span>${rec.w} ganadas</span><span>${tot ? 'de ' + tot + ' batallas' : 'sin batallas aún'}</span><span>${rec.l} perdidas</span></div></div>
+    <div class="c-rec"><div><b>${tot}</b><span>Batallas</span></div><div><b>${torneosPlaza()}</b><span>Torneos de plaza</span></div><div><b>${(S.pal || []).length}</b><span>Títulos</span></div></div>
+    <div class="c-ext">${ext}</div>
     <div class="c-pie"><span>${esc(ORIG[S.origen].c)}</span><span>${S.edad} años</span></div>
-  </div>${esCampeonPlaza() ? campeonHtml() : ''}</div>`;
+  </div>${CR_RING}</div>${esCampeonPlaza() ? campeonHtml() : ''}</div>`;
 }
 /* Debajo de la carta: título de campeón de plaza (haber ganado un torneo de plaza). */
 function campeonHtml() {
@@ -4488,9 +4560,9 @@ function tPlazas() {
   }
   h += `<div class="sec"><h2>Viajar por ${esc(pa.n)}</h2><p class="mute small" style="margin-bottom:12px">Cambia de ciudad para inscribirte en los torneos de sus parques. Viajar cuesta una semana. Para llegar por primera vez a algunas ciudades hacen falta torneos ganados en plaza (llevas ${torneosPlaza()}); a las demás, Respeto.</p>`;
   if (!U.viaje) h += `<button class="btn ghost block" data-a="viaje">Ver ciudades</button>`;
-  else h += '<div class="list">' + pa.ciudades.filter(x => x.id !== S.ciudad).map(x => {
-    const rq = reqViaje(x), rv = reqVictorias(x), ok = puedeViajar(x);
-    return `<button class="item" data-a="viajar" data-c="${x.id}"${ok ? '' : ' disabled'} style="${ok ? '' : 'opacity:.5;cursor:not-allowed'}"><div class="grow"><div class="t">${esc(x.n)}</div><div class="s">${TAM[x.t]}${ok ? '' : rv && torneosPlaza() < rv ? ' · requiere ' + rv + ' torneos ganados en plaza (llevas ' + torneosPlaza() + ')' : ' · requiere ' + rq + ' de Respeto'}</div></div><span class="go">${ok ? '›' : ''}</span></button>`;
+  else h += '<div class="list">' + pa.ciudades.filter(x => x.id !== S.ciudad).map((x, ix) => {
+    const rq = reqViaje(x), rv = reqVictorias(x), ok = puedeViajar(x), dz = plazaDificil(x.id), kz = dz ? logoK(dz.n, x.id) : null;   // v147: la plaza más difícil de la ciudad, con su logo y su brillo
+    return `<button class="item lg-card pl-glow" data-a="viajar" data-c="${x.id}"${ok ? '' : ' disabled'} style="${plGlowSt(kz, ix)}${ok ? '' : ';opacity:.7;cursor:not-allowed'}">${lgBg(kz)}${PL_RING}<div class="grow"><div class="t">${esc(x.n)}</div>${dz ? '<div class="s">Plaza más difícil: <b>' + plz(dz.n, x.id) + '</b></div>' : ''}<div class="s">${TAM[x.t]}${ok ? '' : rv && torneosPlaza() < rv ? ' · requiere ' + rv + ' torneos ganados en plaza (llevas ' + torneosPlaza() + ')' : ' · requiere ' + rq + ' de Respeto'}</div></div><span class="go">${ok ? '›' : ''}</span></button>`;
   }).join('') + '</div>';
   return h + '</div>';
 }
