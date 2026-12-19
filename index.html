@@ -507,7 +507,7 @@ const REGIONES = { LAT: 'Latinoamérica', CEN: 'Centroamérica', ESP: 'España' 
 // id, nombre, bandera, región, "Ciudad:tamaño" (3 = metrópoli, 2 = ciudad grande, 1 = ciudad chica)
 const PAISES_RAW = [
   ['ar', 'Argentina', '🇦🇷', 'LAT', 'Buenos Aires:3,Córdoba:3,Rosario:2,Mendoza:2,La Plata:2,Mar del Plata:2,Tucumán:2,Salta:1'],
-  ['cl', 'Chile', '🇨🇱', 'LAT', 'Santiago:3,Valparaíso:2,Concepción:2,Antofagasta:2,Copiapó:1,Vallenar:1,La Serena:1,Puerto Montt:2,Chillán:2,Valdivia:2,Chiloé:1'],
+  ['cl', 'Chile', '🇨🇱', 'LAT', 'Santiago:3,Valparaíso:2,Concepción:2,Antofagasta:2,Copiapó:1,Vallenar:1,La Serena:1,Puerto Montt:2,Chillán:2,Valdivia:2,Osorno:1,Chiloé:1'],
   ['mx', 'México', '🇲🇽', 'LAT', 'Ciudad de México:3,Guadalajara:3,Monterrey:3,Puebla:2,Tijuana:2,Mérida:2,León:2,Veracruz:1,Oaxaca:1'],
   ['co', 'Colombia', '🇨🇴', 'LAT', 'Bogotá:3,Medellín:3,Cali:2,Barranquilla:2,Cartagena:1,Bucaramanga:1'],
   ['pe', 'Perú', '🇵🇪', 'LAT', 'Lima:3,Arequipa:2,Trujillo:2,Cusco:1,Piura:1,Chiclayo:1'],
@@ -629,6 +629,7 @@ const PLAZAS_REALES = {
   'cl-puerto-montt': ['Dioses de la Décima', 'Coliseo Battles', 'Pichintun Battles', 'Perros del Puerto', 'The Legacy'],
   'cl-chillan': ['Vórtice Battles', 'Nebulosa Battles', 'Herederos del Under', 'Código 16', 'Ñuble en Versos'],   // v135: de la más fácil a la más difícil
   'cl-valdivia': ['South Tree', 'El Arte de Elegir', 'Sur-Realista', '05 Sur', 'Cazando el Fleiva'],   // v142: de la más fácil a la más difícil
+  'cl-osorno': ['Nova Toz', 'Aukan Free', 'Maniacos de la Rima', 'BDG', 'The Under Battles'],   // v149: de la más fácil a la más difícil
   'cl-la-serena': ['Kuarta Maestria', 'Iraki Battles', 'The North Battles', 'Valdirap', 'Gladiadores del Puerto'],
   'cl-santiago': ['Centro Freestyle', 'Nexo Battles', 'Verso Elite', 'Demon Battle', 'Urban Battle', 'Pileta Battle', 'Estrellas del Flow', 'Kurani Battle', 'Voyager Battle', 'RG Battle', 'DEM battles', 'Dragon Ball Z Battles']   // v142: Dragon Ball Z Battles va al final de la lista para no mover el índice de DEM battles (las partidas guardadas lo usan); no pide nada para entrar
 };
@@ -694,6 +695,8 @@ const RAPEROS_REALES = {
   'cl-valdivia': ['Outro', 'Tian', 'Sombrero', 'Jr MC', 'Mta', 'Astro', 'Mauricio', 'H Kvral', 'Est1', 'Soma', 'Tacho', 'Saikodelia', 'Zmp', 'Artemio',
     'Tata', 'Piero', 'Ratilde', 'Chuleta', 'Knockout', 'Meliodas', 'Blexy', 'Flarefabi', 'Geoboy', 'Hb', 'Holsenh', 'Inviktor', 'Grizzlit', 'Ramces Vilos',
     'Makabro', 'Lipser', 'Fervor', 'Bnj', 'Shikosons', 'Tom', 'Lan', 'Dom Beyi', 'Indigo', 'Naikid', 'Porfiadah', 'Cris', 'Andresitolakatana', 'Nikosis', 'Amebu'],
+  /* v149: Osorno (17 raperos) */
+  'cl-osorno': ['Presagio', 'Inviktor', 'Nico MC', 'Khaos', 'Mefisto', 'Cormac', 'Nonke', 'Dysok', 'Ashura', 'SNK', 'DKS', 'Kuray', 'Fenix', 'Jasaxc', 'Peta', 'Drager', 'Soulsaez'],
   'cl-la-serena': ['Jotaka', 'Vuscooh', 'Nexus', 'G Dicht', 'El Turron', 'Aaron Broka', 'Choche', 'Lucob', 'Bestia', 'Karma', 'Breaker', 'Poison', 'Horus', 'Pipe',
     'Galleta', '0noser', 'Farled', 'Original G', 'Tenze', 'Wander', 'Nayco', 'Ice', 'Deepsound', 'Nacioenmilan', 'Kuasar', 'Cap MC', 'El Prince', 'Eduking',
     'Anticuerpo', 'Marshall', 'Monarka', 'Prezagio', 'Chikote', 'Samaro', 'Lilith', 'Sylow', 'Akamaru', 'Citadino', 'Csos', 'Vicho', 'Destrosaurio', 'Saen',
@@ -770,6 +773,13 @@ const AJUSTES_REALES = {
     dificil: ['Astro', 'Mauricio', 'H Kvral', 'Est1', 'Soma', 'Saikodelia', 'Zmp', 'Flarefabi', 'Grizzlit', 'Fervor', 'Naikid', 'Andresitolakatana'],
     muydificil: ['Tian', 'Sombrero', 'Jr MC', 'Tata', 'Piero', 'Blexy', 'Holsenh', 'Inviktor', 'Dom Beyi', 'Amebu'],   // Amebu: muy difícil, con 68 de media fija (NIVEL_FIJO)
     rey: ['Outro']
+  },
+  /* v149: Osorno: Presagio e Inviktor son los reyes del parque (plaza más difícil: The Under Battles) */
+  'cl-osorno': {
+    medio: ['DKS', 'Kuray', 'Fenix', 'Jasaxc', 'Peta', 'Drager', 'Soulsaez'],
+    dificil: ['Cormac', 'Nonke', 'Dysok', 'Ashura', 'SNK'],
+    muydificil: ['Nico MC', 'Khaos', 'Mefisto'],
+    rey: ['Presagio', 'Inviktor']
   },
   'cl-la-serena': {
     medio: ['Original G', 'Tenze', 'Wander', 'Nayco', 'Ice', 'Deepsound', 'Nacioenmilan', 'Kuasar', 'Cap MC', 'El Prince', 'Eduking', 'Anticuerpo', 'Marshall',
@@ -1457,7 +1467,7 @@ function descansar() {
   guardar();
 }
 /* Para viajar por primera vez a estas ciudades se piden torneos ganados en plaza (no batallas) en vez de Respeto. */
-const VIAJE_VICTORIAS = { 'cl-concepcion': 5, 'cl-valparaiso': 5, 'cl-antofagasta': 5, 'cl-vallenar': 7, 'cl-la-serena': 10, 'cl-copiapo': 8, 'cl-chiloe': 5, 'cl-puerto-montt': 5, 'cl-chillan': 5, 'cl-valdivia': 5, 'cl-santiago': 10 };
+const VIAJE_VICTORIAS = { 'cl-concepcion': 5, 'cl-valparaiso': 5, 'cl-antofagasta': 5, 'cl-vallenar': 7, 'cl-la-serena': 10, 'cl-copiapo': 8, 'cl-chiloe': 5, 'cl-puerto-montt': 5, 'cl-chillan': 5, 'cl-valdivia': 5, 'cl-osorno': 5, 'cl-santiago': 10 };
 const reqVictorias = c => (S.visit[c.id] || c.id === S.home ? 0 : VIAJE_VICTORIAS[c.id] || 0);
 function reqViaje(c) { if (S.visit[c.id] || c.id === S.home || VIAJE_VICTORIAS[c.id]) return 0; return c.t === 3 ? 30 : c.t === 2 ? 10 : 0; }
 const puedeViajar = c => S.respeto >= reqViaje(c) && torneosPlaza() >= reqVictorias(c);
