@@ -184,6 +184,34 @@ svg.pl-ring polygon.r3 { --o: 20px; stroke: #fff; }
 .c-wb u { display: block; height: 100%; background: var(--ct); }
 .c-wb::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: var(--ct); opacity: .45; }
 .c-ws { display: flex; justify-content: space-between; margin-top: 4px; font: 500 9px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.plata { font-weight: 700; white-space: nowrap; }
+.item.trab .t { font-size: 17px; }
+.item.trab[disabled] { opacity: .55; cursor: default; }
+.trab-mas { margin-top: 14px; } .trab-mas summary { cursor: pointer; font: 700 12px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 8px 0; } .trab-mas .list { margin-top: 8px; }
+.taller-av { margin: 0 0 10px; padding: 8px 10px; border: 2px dashed var(--tape); }
+.cupo-av { margin: 10px 0 0; border-color: var(--tape); border-style: dashed; padding: 8px 10px; }
+.mj-wrap { position: relative; }
+.mj-capa { position: absolute; inset: 0; z-index: 6; touch-action: none; cursor: crosshair; background: rgba(0, 0, 0, .3); line-height: normal; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; overflow: hidden; }
+.mj-pto { position: absolute; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; border: 3px solid var(--tape); background: radial-gradient(circle, var(--spray) 0 4px, rgba(255, 255, 255, .2) 5px 100%); box-shadow: 0 0 16px rgba(255, 210, 26, .85); pointer-events: none; }
+.mj-aro { position: absolute; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; border: 3px solid #fff; box-sizing: border-box; pointer-events: none; animation: mj-aro 1s linear forwards; }
+@keyframes mj-aro { 0% { transform: scale(3.6); opacity: .35; border-color: #fff; } 64% { border-color: #fff; } 65% { border-color: #6df08e; opacity: 1; } 89% { border-color: #6df08e; } 90% { border-color: #fff; } 100% { transform: scale(.3); opacity: 1; border-color: #fff; } }
+.mj-barra { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--tape); transform-origin: left; animation: mj-barra 1s linear forwards; pointer-events: none; }
+@keyframes mj-barra { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.mj-capa.fin .mj-aro, .mj-capa.fin .mj-barra { animation-play-state: paused; }
+.mj-aviso { font: 600 12px/1.35 var(--f-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--tape); border: 2px dashed var(--tape); padding: 8px 10px; margin: 0 0 10px; }
+.mj-ayuda { position: absolute; left: 0; right: 0; top: 8px; text-align: center; font: 700 12px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 0 #000, 0 0 8px #000; pointer-events: none; }
+.mj-capa.fin .mj-ayuda { display: none; }
+.mj-fb { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 900 34px/1 var(--f-display); letter-spacing: .04em; color: #fff; text-shadow: 0 2px 0 #000, 0 0 14px #000; pointer-events: none; white-space: nowrap; }
+.mj-capa.mj-perfecto .mj-fb { color: #6df08e; } .mj-capa.mj-bien .mj-fb { color: var(--tape); } .mj-capa.mj-fallo .mj-fb, .mj-capa.mj-pronto .mj-fb, .mj-capa.mj-tarde .mj-fb { color: #ff6a5c; }
+.mj-x { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #000; pointer-events: none; }
+#intro { position: fixed; inset: 0; z-index: 99999; background: #9be907; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px 16px; touch-action: manipulation; transition: opacity .45s; }
+#intro.sale { opacity: 0; pointer-events: none; }
+#intro canvas { width: min(92vw, 560px); height: auto; display: block; }
+#intro .in-sub { font: 800 15px/1.25 var(--f-display); letter-spacing: .16em; text-transform: uppercase; color: #0a0b05; text-align: center; opacity: 0; transition: opacity .5s; }
+#intro .in-nov { width: min(100%, 350px); font: 600 11px/1.35 var(--f-mono); color: #0a0b05; opacity: 0; transition: opacity .5s; border: 2px solid #0a0b05; padding: 8px 12px; }
+#intro .in-nov b { display: block; font: 800 13px/1 var(--f-display); letter-spacing: .16em; text-transform: uppercase; text-align: center; margin-bottom: 5px; }
+#intro .in-nov ul { margin: 0; padding-left: 15px; } #intro .in-nov li { margin-top: 2px; }
+#intro .in-sub.on, #intro .in-nov.on { opacity: 1; }
 .camp-plaza { margin-top: 8px; background: #14151A; color: #F2C230; border: 2px solid #F2C230; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; text-align: center; }
 .camp-plaza b { font: 800 19px/1 var(--f-display); text-transform: uppercase; letter-spacing: .06em; }
 .camp-plaza span { font: 500 10px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.78); overflow-wrap: anywhere; }
@@ -252,7 +280,7 @@ table.tab tr.yo td { background: var(--tape); color: var(--on-tape); font-weight
 .ca-ley { margin: 8px 0 0; font: 500 11px/1.35 var(--f-mono); color: var(--mute); }
 
 /* ---------- Nav ---------- */
-.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(7, 1fr); background: var(--surf); border-top: 2px solid var(--line);
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(8, 1fr); background: var(--surf); border-top: 2px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 .nav button { background: none; border: 0; color: var(--mute); padding: 9px 1px 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; font: 600 8.5px var(--f-mono); letter-spacing: 0; text-transform: uppercase; cursor: pointer; }
 .nav button[aria-current=true] { color: var(--ink); box-shadow: inset 0 4px 0 var(--spray); }
@@ -1102,12 +1130,12 @@ function roster(cid) {
 const esDem = (cid, pl) => cid === DEM.cid && (PLAZAS_REALES[cid] || [])[pl] === DEM.n;
 /* Torneos ganados en plaza (no batallas): son los títulos de plaza (S.tit.plaza); en partidas viejas se toma la suma de S.cpl si es mayor. Los piden DEM battles y los viajes. */
 const torneosPlaza = () => S ? Math.max((S.tit && S.tit.plaza) || 0, Object.values(S.cpl || {}).reduce((a, b) => a + (+b || 0), 0)) : 0;
-const demCerrada = pl => !!S && esDem(S.ciudad, pl.i) && torneosPlaza() < DEM.req;   // se abre con DEM.req torneos ganados en plaza
+const demCerrada = pl => !!S && esDem(S.ciudad, pl.i) && torneosPlaza() < DEM.req && !cupoDe(S.ciudad, pl.n);   // se abre con DEM.req torneos ganados en plaza
 /* Liga Inmortal (Concepción): se abre al ganar INM_REQ torneos de plaza (campeón de la plaza; las batallas sueltas no cuentan); el Respeto no la abre. */
 const INM_REQ = 10;
 const esInm = pl => /Liga Inmortal/.test((pl && pl.n) || '');
 const inmAbierta = () => !!S && !!(S.inm || torneosPlaza() >= INM_REQ);
-const inmCerrada = pl => !!S && esInm(pl) && !inmAbierta();
+const inmCerrada = pl => !!S && esInm(pl) && !inmAbierta() && !cupoDe(S.ciudad, pl.n);
 /* Liga Bazooka (v111): el cuadro de 16 es el DRAFT; ganarlo te mete a la Liga Bazooka (batalla escrita de un minuto, ver bazooka.js). Dtoke, su organizador, te llama para el Draft cuando ganas 10 torneos de plaza o llegas a 7 finales seguidas (llegar a la final suma 1, ganes o pierdas; un torneo que termina sin final deja la racha en 0). Una vez lograda queda abierta. */
 const BZ_FIN = 7, BZ_PLAZAS = 10;
 const bzAbierta = () => !!S && !!(S.bz || (S.finRacha || 0) >= BZ_FIN || torneosPlaza() >= BZ_PLAZAS || (S.tit && S.tit.bazooka));
@@ -1208,7 +1236,7 @@ function makeNpc(lvl, o) {
 function nuevaPartida(d) {
   S = { v: 6, cv7: 1, cv8: 1, cv10: 1, aka: d.aka, pais: d.pais, home: d.ciudad, ciudad: d.ciudad, esp: d.esp, origen: null, leyenda: null, mult: 1,
     stats: {}, moral: 70, respeto: 0, sem: 1, temp: 1, edad: d.edad >= 11 ? Math.floor(d.edad) : ri(17, 19), rec: { w: 0, l: 0, r: 0 }, der: {}, h2h: {}, tit: {}, pal: [],
-    edic: {}, torneo: null, log: [], conq: {}, visit: {}, xp: {}, plz: 0, vpz: 0, sed: 0, pe: {}, dtot: 0, fin: null, ult: [], prueba: !!d.test, wk: 0, vs: ri(1, 999999999) };
+    edic: {}, torneo: null, log: [], conq: {}, visit: {}, xp: {}, plz: 0, vpz: 0, sed: 0, pe: {}, dtot: 0, fin: null, ult: [], prueba: !!d.test, wk: 0, vs: ri(1, 999999999), plata: PLATA_INI };
   S.visit[d.ciudad] = 1;
   return S;
 }
@@ -1276,29 +1304,43 @@ function aplicarVeterano(esp, esp2) {
 }
 /* ---------- Liga de la ciudad: cada 10 semanas se cierra una fecha y sale la tabla de puntos ----------
    Los raperos de la ciudad se simulan por semilla (la misma tabla siempre); tú sumas con lo que juegas en torneos.
-   Cada fecha se juegan hasta LIGA_RONDAS batallas: 3 pts por victoria y 1 por asistir. Una liga son LIGA_FECHAS fechas. */
+   v151: cada competición reparte puntos según hasta dónde llegues (campeón 10, final 8, semifinal 6, cuartos 4, octavos 2, filtros 0). Una liga son LIGA_FECHAS fechas. */
 const LIGA_FECHAS = 5, LIGA_RONDAS = 3;
 let LIGA_COMP = false;   // true mientras se cierra una temporada de competencia: la fecha se cerró compitiendo
 const LG = () => S.lig || (S.lig = { pend: null, ult: 0, j: {}, t: {}, camp: [] });
 const cmpLiga = (x, y) => y.p - x.p || y.v - x.v || y.a - x.a || y.j - x.j || y.ovr - x.ovr || x.aka.localeCompare(y.aka);   // j: sorteo de desempate, siempre el mismo
-function ligaFecha(cid, F) {
+function ligaFecha(cid, F, n) {
+  /* v151: los raperos de la ciudad juegan n competiciones por fecha (tantas como las que tú terminaste en esa fecha, mínimo 1). Cada una: asisten (más o menos según su nivel),
+     filtros (pasan 16 al cuadro; el resto cae sin puntos) y cuadro de octavos a final con pase libre si hay menos de 16. Puntos por llegar: octavos 2, cuartos 4, semifinal 6, final 8, campeón 10. */
   const ros = roster(cid), ov = ros.map(r => r.ovr + reyPlus(r)), media = ov.reduce((a, x) => a + x, 0) / (ov.length || 1);
-  return ros.map((r, i) => {
-    const rr = mulberry(hashStr('lg:' + cid + ':' + F + ':' + (r.ph ? '#' + i : r.id))), d = ov[i] - media;
-    const a = rr() < clamp(0.74 + d / 120, 0.6, 0.97) ? 1 : 0;
-    let v = 0;
-    if (a) { const pw = 1 / (1 + Math.exp(-d / 14)); for (let k = 0; k < LIGA_RONDAS; k++) if (rr() < pw) v++; }
-    return { k: i, aka: r.aka, ovr: ov[i], a, v, d: a ? LIGA_RONDAS - v : 0, p: a ? v * 3 + 1 : 0, j: rr() };
-  }).filter(x => !esYo(x.aka));   // v118: si juegas con un rapero real, su versión NPC no aparece en la tabla de clasificación (sales tú); sigue en «Ver raperos reales»
+  const fila = ros.map((r, i) => ({ k: i, aka: r.aka, ovr: ov[i], a: 0, v: 0, d: 0, p: 0, j: mulberry(hashStr('lg:' + cid + ':' + F + ':' + (r.ph ? '#' + i : r.id)))() }));
+  for (let c = 0; c < (n || 1); c++) {
+    const rr = mulberry(hashStr('lgc:' + cid + ':' + F + ':' + c)), campo = [];
+    ros.forEach((r, i) => { if (rr() < clamp(0.74 + (ov[i] - media) / 120, 0.6, 0.97)) { fila[i].a = 1; campo.push({ i, f: ov[i] + (rr() - 0.5) * 24 }); } });
+    campo.sort((x, y) => y.f - x.f);
+    campo.splice(16).forEach(x => { fila[x.i].d++; });   // no pasan los filtros: sin puntos
+    let cruces = []; for (let q = 0; q < 8; q++) cruces.push([campo[q] ? campo[q].i : null, campo[15 - q] ? campo[15 - q].i : null]);
+    for (let rd = 0; rd < 4; rd++) {
+      const gan = [];
+      cruces.forEach(([x, y]) => {
+        if (x === null || y === null) { gan.push(x === null ? y : x); return; }   // pase libre
+        const w = rr() < 1 / (1 + Math.exp(-(ov[x] - ov[y]) / 14)) ? x : y, l = w === x ? y : x;
+        fila[w].v++; fila[l].d++; fila[l].p += LIGA_PTS_RONDA[rd]; gan.push(w);
+      });
+      if (rd === 3) { if (gan[0] !== null && gan[0] !== undefined) fila[gan[0]].p += LIGA_PTS_CAMP; break; }
+      cruces = []; for (let q = 0; q + 1 < gan.length; q += 2) cruces.push([gan[q], gan[q + 1]]);
+    }
+  }
+  return fila.filter(x => !esYo(x.aka));   // v118: si juegas con un rapero real, su versión NPC no aparece en la tabla de clasificación (sales tú); sigue en «Ver raperos reales»
 }
 function ligaYo(cid, f) {
   const j = LG().j[f];
-  return j && j.c === cid ? { k: 'yo', yo: true, aka: S.aka, ovr: 0, a: 1, v: j.v, d: j.d, p: j.v * 3 + 1, j: .5 } : { k: 'yo', yo: true, aka: S.aka, ovr: 0, a: 0, v: 0, d: 0, p: 0, j: .5 };
+  return j && j.c === cid ? { k: 'yo', yo: true, aka: S.aka, ovr: 0, a: 1, v: j.v, d: j.d, p: j.tp !== undefined ? j.tp : j.v * 3 + 1, j: .5 } : { k: 'yo', yo: true, aka: S.aka, ovr: 0, a: 0, v: 0, d: 0, p: 0, j: .5 };   // sin tp: fecha de una partida vieja (3 por victoria y 1 por asistir)
 }
 function ligaTabla(cid, F) {
   const ed = Math.ceil(F / LIGA_FECHAS), f0 = (ed - 1) * LIGA_FECHAS + 1, acc = {}, gan = [];
   for (let f = f0; f <= F; f++) {
-    const fila = ligaFecha(cid, f).concat([ligaYo(cid, f)]);
+    const jf = LG().j[f], fila = ligaFecha(cid, f, jf && jf.c === cid ? Math.max(1, jf.n || 0) : 1).concat([ligaYo(cid, f)]);
     fila.forEach(x => { const t = acc[x.k] || (acc[x.k] = { aka: x.aka, yo: !!x.yo, ovr: x.ovr, a: 0, v: 0, d: 0, p: 0, j: 0 }); t.j += x.j; t.a += x.a; t.v += x.v; t.d += x.d; t.p += x.p; });
     const w = fila.slice().sort(cmpLiga)[0];
     gan.push({ fi: f - f0 + 1, aka: w.aka, yo: !!w.yo, p: w.p });
@@ -1306,9 +1348,20 @@ function ligaTabla(cid, F) {
   return { cid, F, ed, fi: F - f0 + 1, filas: Object.values(acc).sort(cmpLiga), gan, campeon: F - f0 + 1 === LIGA_FECHAS };
 }
 function ligaJugador(win) {   // tus batallas de competencia: las primeras LIGA_RONDAS de cada fecha cuentan
-  const L = LG(), F = Math.floor((S.wk || 0) / 10) + 1, j = L.j[F] || (L.j[F] = { c: S.ciudad, v: 0, d: 0 });
-  if (j.c === S.ciudad && j.v + j.d < LIGA_RONDAS) { if (win) j.v++; else j.d++; }
+  const L = LG(), F = Math.floor((S.wk || 0) / 10) + 1, j = L.j[F] || (L.j[F] = { c: S.ciudad, v: 0, d: 0, tp: 0, n: 0 });
+  if (j.c === S.ciudad) { if (win) j.v++; else j.d++; }
 }
+/* v151: puntos que da cada competición a la tabla de la ciudad: campeón 10, final 8, semifinal 6, cuartos 4, octavos 2; si caes en los filtros (o antes de octavos), 0. */
+const LIGA_PTS_CAMP = 10, LIGA_PTS_RONDA = [2, 4, 6, 8];   // perder en octavos / cuartos / semifinal / final
+const LIGA_PTS = { 'Campeón': 10, 'Final': 8, 'Semifinal': 6, 'Cuartos de final': 4, 'Octavos de final': 2 };
+function ligaTorneo(lugar) {   // al terminar una competición (campeón o eliminado): suma sus puntos a la fecha en curso de la ciudad
+  const L = LG(), F = Math.floor((S.wk || 0) / 10) + 1, j = L.j[F] || (L.j[F] = { c: S.ciudad, v: 0, d: 0, tp: 0, n: 0 });
+  if (j.c !== S.ciudad) return 0;
+  const p = LIGA_PTS[lugar] || 0;
+  j.tp = (j.tp || 0) + p; j.n = (j.n || 0) + 1;
+  return p;
+}
+const ligaTxt = (p, info) => { const c = CIUDADES[S.ciudad].n, l = String(info.lugar || '').toLowerCase(); return p ? `Tabla de la liga de ${c}: +${p} puntos (${info.camp ? 'campeón' : l}).` : `Tabla de la liga de ${c}: sin puntos (${info.lugar === 'Filtros' ? 'caes en los filtros' : 'quedas en ' + l}).`; };
 function ligaChequea(n) { const F = Math.floor((S.wk || 0) / 10); if (F > Math.floor(((S.wk || 0) - n) / 10)) ligaCierra(F); }
 function ligaCierra(F) {
   const L = LG(); if (F <= L.ult) return;
@@ -1316,6 +1369,8 @@ function ligaCierra(F) {
   L.ult = F; L.pend = F; L.t[F] = S.ciudad; L.cmp = LIGA_COMP ? F : 0;   // cmp: la fecha cerró al terminar una competición (nunca al entrenar)
   Object.keys(L.j).forEach(k => { if (+k < F - 12) delete L.j[k]; });
   Object.keys(L.t).forEach(k => { if (+k < F - 12) delete L.t[k]; });
+  const yo3 = t.filas.slice(0, 3).findIndex(x => x.yo), jf = L.j[F];   // v152: si competiste en la fecha y quedaste TOP 3, te llevas tu cupo
+  if (yo3 >= 0 && jf && jf.c === S.ciudad && (jf.n || 0) > 0) { const q = cuposTabla(t)[yo3]; if (q) cupoGana(q.dest); }
   lg(t.campeon ? 'Campeón de la liga de ' + c + ': ' + top.aka + ' (' + top.p + ' pts).' : 'Fecha ' + t.fi + ' de la liga de ' + c + ': lidera ' + top.aka + ' (' + top.p + ' pts).');
   if (t.campeon) {
     L.camp.unshift({ F, cid: S.ciudad, aka: top.aka, yo: !!top.yo, ed: t.ed }); if (L.camp.length > 20) L.camp.length = 20;
@@ -1407,6 +1462,7 @@ function migrar(d) {
   }
   /* Victorias de plaza (piden para viajar): en partidas anteriores se estiman con el porcentaje de victorias sobre las batallas de plaza jugadas. */
   if (d && d.vpz === undefined) { const r = d.rec || { w: 0, l: 0 }; d.vpz = r.w + r.l ? Math.round((d.plz || 0) * r.w / (r.w + r.l)) : 0; }
+  if (d && d.plata === undefined) d.plata = PLATA_MIGRA;   // v152: partidas anteriores parten con algo de plata
   return rbMigra(d);
 }
 function cargar() {
@@ -1418,8 +1474,191 @@ function importar(code) {
 }
 function borrarPartida() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* nada */ } S = null; B = null; }
 
+/* ---------- v152: PLATA (pesos chilenos) y TRABAJO ---------- */
+const PLATA_INI = 10000, PLATA_MIGRA = 20000, COSTO_INSC = 1000, SUELDO_MIN = 553553;   // sueldo mínimo en Chile (vigente desde mayo 2026)
+const TRAB_SEM = 4, TRAB_MALO = 6, TRAB_LIBRE = 0.1;   // un trabajo dura un mes; te queda libre un 10 % del sueldo (el resto se va en gastos); después, 6 semanas de mal momento
+const pesos = n => '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const inscGratis = (cid, pz) => cid === 'cl-copiapo' && (pz === 'SDC' || pz === 'IDB') && S.edad < 18;
+const costoInsc = (cid, pz) => (inscGratis(cid, pz) ? 0 : COSTO_INSC);
+const sinPlata = c => (S.plata || 0) < c;
+const SIN_PLATA = c => `No te alcanza: cuesta <b>${pesos(c)}</b> y tienes <b>${pesos(S.plata || 0)}</b>. Toma un trabajo en la pestaña <b>Trabajo</b>.`;
+/* Pasaje según la distancia (latitud de cada ciudad de Chile); fuera de Chile, un pasaje promedio. */
+const CL_LAT = { 'cl-antofagasta': -23.65, 'cl-copiapo': -27.37, 'cl-vallenar': -28.58, 'cl-la-serena': -29.9, 'cl-valparaiso': -33.05, 'cl-santiago': -33.45, 'cl-chillan': -36.61, 'cl-concepcion': -36.83, 'cl-valdivia': -39.81, 'cl-osorno': -40.57, 'cl-puerto-montt': -41.47, 'cl-chiloe': -42.48 };
+function costoViaje(cid) {
+  const a = CL_LAT[S.ciudad], b = CL_LAT[cid];
+  if (a === undefined || b === undefined) return 12000;
+  return Math.max(4000, Math.round((3000 + Math.abs(a - b) * 111 * 1.2 * 20) / 500) * 500);
+}
+/* 50 trabajos rápidos: [nombre, sueldo mensual, edad mínima, desgaste 1 a 3] */
+const TRABAJOS = [
+  ['Empaquetador de supermercado (propinas)', 280000, 15, 1], ['Repartidor de volantes', 260000, 15, 1], ['Paseador de perros', 240000, 15, 1], ['Niñero', 300000, 16, 1],
+  ['Ayudante en la feria libre', 320000, 15, 2], ['Vendedor en la feria', 380000, 15, 1], ['Lavador de autos', 340000, 16, 2], ['Jardinero (cortar pasto)', 360000, 16, 2],
+  ['Vendedor ambulante de poleras', 330000, 16, 1], ['Ayudante de panadería', 420000, 16, 2], ['Garzón part-time', 340000, 16, 1], ['Cajero de comida rápida part-time', 360000, 16, 1],
+  ['Animador de cumpleaños', 400000, 16, 1], ['Murales por encargo', 500000, 16, 1], ['Editor de videos freelance', 600000, 16, 1], ['Ayudante de barbero', 500000, 16, 1],
+  ['Profe de taller de rap en un liceo', 560000, 16, 1], ['Reponedor de supermercado', SUELDO_MIN, 18, 2], ['Aseador de mall', SUELDO_MIN, 18, 2], ['Cajero de supermercado', 570000, 18, 1],
+  ['Call center', 565000, 18, 1], ['Junior de oficina', 560000, 18, 1], ['Barista', 560000, 18, 1], ['Ayudante de cocina', 580000, 18, 2],
+  ['Pizzero', 590000, 18, 2], ['Cocinero de sushi', 640000, 18, 2], ['Promotor de tienda', 480000, 18, 1], ['Vendedor de celulares', 620000, 18, 1],
+  ['Vendedor de seguros', 700000, 18, 1], ['Community manager de una marca', 650000, 18, 1], ['Bartender', 600000, 18, 2], ['DJ en eventos', 420000, 18, 1],
+  ['Aprendiz de tatuador', 450000, 18, 1], ['Repartidor en bicicleta', 480000, 18, 3], ['Repartidor en moto', 660000, 18, 2], ['Conserje de edificio', 600000, 18, 1],
+  ['Guardia de seguridad', 640000, 18, 2], ['Auxiliar de bus', 620000, 18, 2], ['Bodeguero', 650000, 18, 2], ['Operario de fábrica', 610000, 18, 2],
+  ['Operador de grúa horquilla', 750000, 18, 2], ['Peoneta de camión', 680000, 18, 3], ['Ayudante de mudanzas', 600000, 18, 3], ['Ayudante de construcción', 660000, 18, 3],
+  ['Pintor de casas', 700000, 18, 2], ['Ayudante de soldador', 780000, 18, 3], ['Temporero de la fruta', 720000, 18, 3], ['Ayudante de pescador artesanal', 620000, 18, 3],
+  ['Operario de salmonera', 760000, 18, 3], ['Ayudante en faena minera', 1100000, 18, 3]
+];
+const trabLibre = sueldo => Math.round(sueldo * TRAB_LIBRE / 500) * 500;
+const MESADA = ['Ayudar en la casa por una mesada', 60000, 0, 1];   // solo para menores de 15: todavía no pueden trabajar
+/* ¿Hay vacante este mes? Fijo por mes, ciudad y jugador (no cambia al volver a mirar); los mejores sueldos tienen menos cupos. */
+const trabProb = sueldo => clamp(0.75 - (sueldo - 240000) / 1500000, 0.18, 0.75);
+const trabHay = i => mulberry(hashStr('trab:' + (S.vs || S.aka) + '|' + S.ciudad + '|' + Math.floor((S.wk || 0) / TRAB_SEM) + '|' + i))() < trabProb(TRABAJOS[i][1]);
+const trabOcupado = () => !!(S.torneo || S.fuc || enTorneoPlaza());
+function trabajar(i) {
+  const t = i === -1 ? (S && S.edad < 15 ? MESADA : null) : TRABAJOS[i];
+  if (!S || !t || trabOcupado() || S.edad < t[2] || (i >= 0 && !trabHay(i))) return null;
+  const libre = trabLibre(t[1]), ovr0 = ovrOf(S.stats), perd = [];
+  STATKEYS.forEach(k => {   // te oxidas: cada stat baja 1 (o 2 en los trabajos pesados)
+    const d = Math.min(Math.max(0, S.stats[k] - 10), 1 + (t[3] > 1 && Math.random() < 0.3 * (t[3] - 1) ? 1 : 0));
+    if (d > 0) { S.stats[k] -= d; perd.push(STAT[k].s + ' −' + d); }
+  });
+  S.plata = (S.plata || 0) + libre;
+  S.moral = clamp(S.moral - 8, 0, 100);
+  lg('Trabajas un mes: ' + t[0] + ' (+' + pesos(libre) + ')');
+  avanzarSemana(TRAB_SEM);
+  S.malo = (S.wk || 0) + TRAB_MALO;   // mal momento garantizado
+  guardar();
+  return { t, libre, ovr0, ovr1: ovrOf(S.stats), perd };
+}
+function tTrabajo() {
+  const ocup = trabOcupado(), lista = TRABAJOS.map((t, i) => ({ t, i, hay: trabHay(i), edad: S.edad >= t[2] }));
+  const si = lista.filter(x => x.hay && x.edad).sort((a, b) => a.t[1] - b.t[1]), no = lista.filter(x => !(x.hay && x.edad)).sort((a, b) => a.t[1] - b.t[1]);
+  const fila = x => `<button class="item trab" data-a="trab-ver" data-i="${x.i}"${ocup || !x.hay || !x.edad ? ' disabled' : ''}><div class="grow"><div class="t">${x.t[0]}</div><div class="s">Sueldo ${pesos(x.t[1])} · te quedan <b>${pesos(trabLibre(x.t[1]))}</b>${x.t[3] === 3 ? ' · pesado' : ''}</div></div><span class="tag ${x.hay && x.edad ? 'win' : 'mute'}">${!x.edad ? 'Desde los ' + x.t[2] : x.hay ? 'Vacante' : 'Sin cupo'}</span></button>`;
+  let h = estado(true) + `<div class="sec"><h2>Trabajo</h2><p class="mute small" style="margin-bottom:12px">Junta plata para viajar e inscribirte. Un trabajo dura <b>un mes</b> (4 semanas): del sueldo te queda libre lo que no se va en tus gastos, pero vuelves <b>oxidado</b> (bajan tus stats) y en un <b>mal momento</b> por ${TRAB_MALO} semanas. Las vacantes cambian cada mes.</p>`;
+  if (ocup) h += '<div class="msg">Primero termina tu torneo: no puedes tomar un trabajo a mitad de una competencia.</div>';
+  const s = U.trab === undefined || U.trab === null ? null : U.trab === -1 ? (S.edad < 15 ? MESADA : null) : TRABAJOS[U.trab];
+  if (s && !ocup && (U.trab === -1 || trabHay(U.trab)) && S.edad >= s[2]) h += `<div class="panel tape stack-s fade" id="trab-ok"><span class="kicker">¿Tomas el trabajo?</span><h3>${s[0]}</h3><p class="small">Pasa un mes. Ganas <b>${pesos(trabLibre(s[1]))}</b>. Tus stats bajan${s[3] > 1 ? ' (es un trabajo pesado: pueden bajar más)' : ''}, pierdes 8 de moral y quedas en un mal momento ${TRAB_MALO} semanas.</p><button class="btn spray block" data-a="trab-si" data-i="${U.trab}">Trabajar un mes</button><button class="btn ghost block" data-a="trab-no">Cancelar</button></div>`;
+  if (S.edad < 15) h += `<p class="small" style="margin-bottom:8px">Con ${S.edad} años todavía no puedes trabajar (desde los 15), pero puedes juntar una mesada:</p><div class="list" style="margin-bottom:14px"><button class="item trab" data-a="trab-ver" data-i="-1"${ocup ? ' disabled' : ''}><div class="grow"><div class="t">${MESADA[0]}</div><div class="s">Te quedan <b>${pesos(trabLibre(MESADA[1]))}</b></div></div><span class="tag win">Mesada</span></button></div>`;
+  h += `<p class="small" style="margin-bottom:8px"><b>${si.length}</b> con vacante este mes:</p><div class="list">${si.map(fila).join('') || '<p class="small mute">Este mes no hay vacantes para ti: vuelve el próximo.</p>'}</div>`;
+  h += `<details class="trab-mas"><summary>Ver los otros ${no.length} (sin vacante)</summary><div class="list">${no.map(fila).join('')}</div></details>`;
+  return h + '</div>';
+}
+
+/* ---------- v152: TALLER DE ACERTIJO (Centro Freestyle, Santiago): solo para quienes parten novatos, mediocres o malos ---------- */
+const TALLER_ORIG = ['novato', 'malo', 'mediocre'], TALLER_CID = 'cl-santiago', TALLER_PZ = 'Centro Freestyle';
+const TALLER_SEM = 12, TALLER_X = 5, TALLER_XG = 6, TALLER_TURNOS = 3;   // entrenamientos ×5 durante 12 semanas (×6 si ganas la mini batalla)
+const TALLER_GENTE = ['Bti', 'Facu Mco', 'Destello', 'Mintus', 'Mnzana', 'Sakro', 'Eclipse', 'Zagacy', 'Launok', 'Amazing'];   // los que más van al taller
+const TALLER_OPS = { met: 'Cuadrar la métrica justo en el beat', pun: 'Guardar todo para el remate', flo: 'Cambiar el flow a mitad de la barra', pes: 'Actuar la rima con el cuerpo',
+  res: 'Contestarle justo lo que acaba de decir', act: 'Plantarte de frente y subir la voz', mul: 'Tirarle una cadena de multisílabas', uni: 'Meterle una barra con una sola vocal' };
+const TALLER_TURNO = [r => r + ' abre atacándote por ser nuevo en esto.', r => r + ' mete un doble tiempo y el círculo grita.', r => r + ' juega con tu nombre y se ríen.',
+  r => r + ' te tira una comparación muy buena sobre tu ropa.', r => r + ' rapea mirando a los demás del taller y los prende.', r => r + ' te devuelve tu última rima palabra por palabra.',
+  r => 'Ponen un beat rápido y ' + r + ' se lo come.', r => 'Acertijo cambia el tema a mitad del turno y ' + r + ' se acomoda al toque.', r => r + ' te encadena cuatro rimas seguidas.'];
+const tallerPuede = () => !!S && TALLER_ORIG.includes(S.origen);
+const tallerListo = () => !S.tal || (S.wk || 0) >= S.tal.fin;
+const tallerX = () => (S && S.tal && (S.wk || 0) < S.tal.fin ? S.tal.x : 1);
+const barajaCon = (a, r) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+/* Quiénes vinieron este mes (5 de los habituales). */
+const tallerGente = () => barajaCon(TALLER_GENTE.filter(a => a.toLowerCase() !== String(S.aka).toLowerCase()), mulberry(hashStr('tal:' + (S.vs || S.aka) + ':' + Math.floor((S.wk || 0) / 4)))).slice(0, 5);
+function tallerNivel(aka) {   // nivel del compañero: el que tiene en el juego, sin pasarse de 10 puntos sobre ti (es un taller)
+  const yo = ovrOf(S.stats), x = Object.keys(RAPEROS_REALES).filter(c => c.startsWith('cl-')).flatMap(c => roster(c)).find(r => r.aka === aka);
+  return Math.min(x ? x.ovr : yo + 6, yo + 10);
+}
+const tallerCh = (k, niv) => clamp(Math.round(55 + (S.stats[k] - niv) * 1.5 + (k === S.esp || k === S.esp2 ? 8 : 0)), 20, 85);
+function tallerEntra() {
+  if (!tallerPuede() || !tallerListo() || S.talb || S.torneo || S.fuc || S.ciudad !== TALLER_CID) return false;
+  const riv = pick(tallerGente()), niv = tallerNivel(riv);
+  S.talb = { riv, niv, i: 0, yo: 0, el: 0, res: [], turnos: shuffle(TALLER_TURNO.map((f, n) => n)).slice(0, TALLER_TURNOS).map(n => ({ n, ops: shuffle(STATKEYS.slice()).slice(0, 3).map(k => ({ k, txt: TALLER_OPS[k], ch: tallerCh(k, niv) })) })) };
+  lg('Entras al taller de Acertijo: mini batalla con ' + riv);
+  guardar();
+  return true;
+}
+function tallerElige(i, bono, nivel) {
+  const T = S && S.talb; if (!T) return;
+  const op = T.turnos[T.i] && T.turnos[T.i].ops[i]; if (!op) return;
+  const ok = Math.random() * 100 < mjCh(op.ch, bono);
+  T.res.push({ k: op.k, ok, mj: mjInfo(nivel, op.ch, bono) });
+  if (ok) T.yo++; else T.el++;
+  T.i++;
+  if (T.i >= TALLER_TURNOS) tallerFin();
+  guardar();
+}
+function tallerFin() {
+  const T = S.talb, gano = T.yo > T.el, x = gano ? TALLER_XG : TALLER_X, floja = STATKEYS.reduce((a, k) => (S.stats[k] < S.stats[a] ? k : a));
+  S.tal = { fin: (S.wk || 0) + TALLER_SEM, x, n: ((S.tal && S.tal.n) || 0) + 1, riv: T.riv, gano, yo: T.yo, el: T.el, floja, res: T.res };
+  S.talb = null;
+  S.moral = clamp(S.moral + (gano ? 8 : 5), 0, 100);
+  lg('Taller de Acertijo: ' + (gano ? 'le ganas la mini batalla a ' : 'pierdes la mini batalla con ') + T.riv + ' · entrenamientos ×' + x);
+}
+const tallerRes = (r, n, riv) => `<div class="panel ${r.ok ? 'good' : 'bad'} stack-s"><p class="small"><b>Turno ${n + 1}: ${r.ok ? 'te salió' : 'no te salió'}.</b> ${TALLER_OPS[r.k]}: ${r.ok ? 'el círculo te la celebra.' : esc(riv) + ' se lleva el turno.'}</p>${r.mj ? `<p class="small">${mjTxt(r.mj)}</p>` : ''}</div>`;
+function panelTaller() {
+  if (!tallerPuede() || S.ciudad !== TALLER_CID) return '';
+  const T = S.talb;
+  if (T) {
+    const turno = T.turnos[T.i], mj = mjActivo('t');
+    return `<div class="stack-s taller" style="margin-bottom:14px"><div class="panel tape stack-s"><span class="kicker">Taller de Acertijo · mini batalla</span><h3>${esc(S.aka)} vs ${esc(T.riv)}</h3><p class="small">Turno <b>${T.i + 1}</b> de ${TALLER_TURNOS} · marcador: tú <b>${T.yo}</b> – <b>${T.el}</b> ${esc(T.riv)}</p></div>`
+      + T.res.map((r, n) => tallerRes(r, n, T.riv)).join('')
+      + mjCap(escena('chypher', 'taller' + turno.n, { alt: 'Taller de Acertijo en Centro Freestyle', plano: 'plaza' }), mj)
+      + (mj ? mjPanel(turno.ops[U.mj.i].txt, turno.ops[U.mj.i].ch)
+        : `<div class="panel stack-s"><p><b>${esc(TALLER_TURNO[turno.n](T.riv))}</b> ¿Cómo le contestas?</p>${MJ_OFF ? '' : MJ_AVISO}<div class="list">${turno.ops.map((o, i) => opHtml(o, i, 'tal-op', null, STAT[o.k].n + ': ' + S.stats[o.k])).join('')}</div></div>`)
+      + `</div>`;
+  }
+  const t = S.tal, cab = '<span class="kicker">Taller de Acertijo</span>';
+  const ult = t ? `<p class="small">Último taller: ${t.gano ? 'le ganaste' : 'perdiste'} <b>${t.yo}–${t.el}</b> ${t.gano ? 'a' : 'con'} <b>${esc(t.riv)}</b>. Acertijo te anotó que practiques <b>${STAT[t.floja].n}</b>.</p>` + (t.res || []).map((r, n) => tallerRes(r, n, t.riv)).join('') : '';
+  if (!tallerListo()) return `<div class="panel tape stack-s taller" style="margin-bottom:14px">${cab}<p><b>Tus entrenamientos rinden ×${t.x}</b> durante ${t.fin - (S.wk || 0)} semanas más. Aprovecha en la pestaña Entrenar.</p>${ult}<p class="small mute">El próximo taller es cuando se acabe este impulso.</p></div>`;
+  const ocup = S.torneo || S.fuc;
+  return `<div class="panel tape stack-s taller" style="margin-bottom:14px">${cab}<h3>Acertijo arma taller en Centro Freestyle</h3><p class="small">Es para quienes están partiendo. Este mes van: <b>${tallerGente().map(esc).join(', ')}</b>. Haces una mini batalla de ${TALLER_TURNOS} turnos con alguien del taller y después tus entrenamientos rinden <b>×${TALLER_X}</b> durante ${TALLER_SEM} semanas (<b>×${TALLER_XG}</b> si la ganas). Es gratis.</p><button class="btn spray block" data-a="tal-entra"${ocup ? ' disabled' : ''}>Entrar al taller</button></div>`;
+}
+/* Aviso en la lista de plazas para que sepas que existe el taller. */
+const tallerAviso = () => (tallerPuede() && S.ciudad !== TALLER_CID && S.pais === 'cl' && tallerListo() ? '<p class="small taller-av">🎤 <b>Acertijo</b> hace un taller para ti en <b>Centro Freestyle</b> (Santiago): sube mucho más rápido tus stats.</p>' : '');
+
+/* ---------- v152: CUPOS a fechas de competencias grandes ----------
+   1) Cada 10 semanas, al cerrarse la fecha de la liga, el TOP 3 de la tabla de la ciudad (no la de raperos reales) se lleva un cupo en otra ciudad (tú, solo si competiste en esa fecha).
+   2) En las fechas 3 y 5 de la liga, el campeón de la primera plaza de la ciudad (Parke Viejo en Copiapó) se lleva un cupo; la fecha 5 lleva a Gladiadores del Puerto.
+   El cupo abre esa plaza aunque pida requisitos, deja viajar a esa ciudad y ahí se juega una fecha con rivales más difíciles. */
+const CUPO_SEM = 20, CUPO_PLUS = 7, CUPO_FECHAS = [3, 5], CUPO_RESP = 15;
+const CUPO_CIUDADES = { cl: ['cl-santiago', 'cl-la-serena', 'cl-concepcion', 'cl-valparaiso', 'cl-antofagasta', 'cl-copiapo'] };
+const ligaFi = () => (Math.floor((S.wk || 0) / 10) % LIGA_FECHAS) + 1;   // fecha de la liga que se está jugando
+const cupoDestinos = cid => { const otras = (CUPO_CIUDADES[S.pais] || PAIS[S.pais].ciudades.filter(c => c.t >= 2).map(c => c.id)).filter(x => x !== cid && CIUDADES[x]);
+  return (otras.length ? otras : PAIS[S.pais].ciudades.map(c => c.id).filter(x => x !== cid)).map(x => ({ cid: x, n: plazaDificil(x).n })); };
+const cuposTabla = t => { const d = barajaCon(cupoDestinos(t.cid), mulberry(hashStr('cupo:' + (S.vs || 0) + ':' + t.cid + ':' + t.F))); return d.length ? t.filas.slice(0, 3).map((x, i) => ({ aka: x.aka, yo: x.yo, dest: d[i % d.length] })) : []; };
+function cupoFechaDest(cid, fi) {
+  if (!CUPO_FECHAS.includes(fi)) return null;
+  const d = cupoDestinos(cid), gdp = d.find(x => x.cid === 'cl-la-serena');
+  if (fi === 5 && gdp) return gdp;
+  const otros = d.filter(x => x !== gdp);
+  return otros.length ? otros[hashStr('cupof:' + cid + ':' + fi) % otros.length] : d[0] || null;
+}
+const cupoVigentes = () => (S && S.cupos ? S.cupos.filter(c => c.exp > (S.wk || 0)) : []);
+const cupoDe = (cid, n) => cupoVigentes().find(c => c.cid === cid && c.n === n) || null;
+const cupoEn = cid => cupoVigentes().some(c => c.cid === cid);
+function cupoGana(dest) {
+  S.cupos = cupoVigentes().filter(c => !(c.cid === dest.cid && c.n === dest.n));
+  S.cupos.push({ cid: dest.cid, n: dest.n, exp: (S.wk || 0) + CUPO_SEM });
+  lg('🎟 Ganas un cupo a ' + dest.n + ' (' + CIUDADES[dest.cid].n + ')');
+}
+const cupoRival = x => { const s = {}; STATKEYS.forEach(k => { s[k] = clamp(x.stats[k] + CUPO_PLUS, 5, 99); }); return Object.assign({}, x, { stats: s, ovr: ovrOf(s) }); };
+/* Campeón de plaza: premio de la fecha de cupo, o cupo nuevo si era una fecha que lo daba. */
+function cupoCampeon(z) {
+  if (z.cupo) {
+    S.respeto += CUPO_RESP; S.moral = clamp(S.moral + 10, 0, 100); S.cupoG = (S.cupoG || 0) + 1;
+    S.pal.push('T' + S.temp + ' · Fecha de cupo · ' + z.n);
+    S.cupoMsg = `🎟 ¡Ganaste la fecha de cupo en ${z.n}! +${CUPO_RESP} Respeto y +10 de moral.`;
+    return;
+  }
+  const d = z.pl === 0 && cupoFechaDest(z.cid, z.fi);
+  if (d) { cupoGana(d); S.cupoMsg = `🎟 ¡Fecha ${z.fi} de la liga! Te llevas un cupo a ${d.n} (${CIUDADES[d.cid].n}).`; }
+}
+const cupoAviso = () => cupoVigentes().map(c => `<div class="panel cupo-av"><p class="small">🎟 <b>Cupo a ${esc(c.n)}</b> (${esc(CIUDADES[c.cid].n)}) · quedan ${c.exp - (S.wk || 0)} semanas · ${c.cid === S.ciudad ? 'inscríbete en esa plaza para usarlo' : 'viaja para usarlo (pasaje ' + pesos(costoViaje(c.cid)) + ')'}</p></div>`).join('');
+function cupoPanel(pl) {
+  if (cupoDe(S.ciudad, pl.n)) return `<div class="panel cupo-av stack-s" style="margin-bottom:14px"><span class="kicker">🎟 Tienes cupo</span><p class="small">Al inscribirte juegas la <b>fecha de cupo</b>: rivales bastante más difíciles. Si la ganas: +${CUPO_RESP} Respeto.</p></div>`;
+  if (pl.i !== 0) return '';
+  const fi = ligaFi(), d = cupoFechaDest(S.ciudad, fi);
+  return d ? `<div class="panel cupo-av stack-s" style="margin-bottom:14px"><span class="kicker">⭐ Fecha ${fi} de la liga · da cupo</span><p class="small">El campeón de ${esc(pl.n)} en esta fecha se lleva un cupo a <b>${esc(d.n)}</b> (${esc(CIUDADES[d.cid].n)}).</p></div>`
+    : `<p class="small mute" style="margin:0 0 12px">Vas en la fecha ${fi} de la liga. En las fechas ${CUPO_FECHAS.join(' y ')}, ganar ${esc(pl.n)} da un cupo a una competencia grande.</p>`;
+}
+const cupoCartel = t => `<h3 class="ca-h">Cupos de esta fecha · TOP 3</h3><ul class="ca-gan">${cuposTabla(t).map((c, i) => `<li><span>${i + 1}º</span><b>${esc(c.aka)}${c.yo ? ' (tú)' : ''}</b><i>${esc(c.dest.n)}</i></li>`).join('')}</ul>`;
+
 /* ---------- Entrenamiento y viaje ---------- */
 const moralF = () => (S.moral < 30 ? 0.55 : 0.8 + S.moral / 250);
+const MORAL_ENT = 22;   // v150: con menos de 22 de moral ya no se puede entrenar: hay que descansar
+const sinMoralEnt = () => !!S && S.moral < MORAL_ENT;
 /* Entrenar da progreso, no puntos: subir 1 punto de un stat toma siempre 30 sesiones (fijo, sin importar el nivel; antes 150). El origen y la moral aceleran o frenan el progreso.
    Tope: por entrenamiento solo suben 10 puntos en cada stat cada 152 semanas. Lo que más sube las stats es la experiencia de las batallas de plaza (PLZ_N). */
 const necesita = () => 75;   // v124: 30 de progreso por punto (antes 150) · v129: 75
@@ -1444,8 +1683,9 @@ const enTorneoPlaza = () => !!(S && S.torneo && S.torneo.cid === 'plaza');   // 
 function entrenar(k) {
   const ya = trnDe(k), yaE = trnEnt(k), capE = trnEntMax();
   if (enTorneoPlaza()) return { k, g: 0, prog: (S.xp && S.xp[k]) || 0, nec: necesita(S.stats[k]), torneo: true };
+  if (sinMoralEnt()) return { k, g: 0, prog: (S.xp && S.xp[k]) || 0, nec: necesita(S.stats[k]), moral: true };   // v150: sin ánimo no se entrena ni gasta nada
   if (ya >= trnMax() || yaE >= capE) return { k, g: 0, prog: (S.xp && S.xp[k]) || 0, nec: necesita(S.stats[k]), tope: true, topeEnt: ya < trnMax() };   // tope del período: no gasta semana
-  const prog = (0.75 + Math.random() * 0.5) * multK(k) * moralF() * (k === S.esp || k === S.esp2 ? 1.15 : 1);
+  const prog = (0.75 + Math.random() * 0.5) * multK(k) * moralF() * (k === S.esp || k === S.esp2 ? 1.15 : 1) * tallerX();   // v152: impulso del taller de Acertijo
   S.xp = S.xp || {};
   S.xp[k] = (S.xp[k] || 0) + prog;
   let g = 0;
@@ -1470,15 +1710,18 @@ function descansar() {
 const VIAJE_VICTORIAS = { 'cl-concepcion': 5, 'cl-valparaiso': 5, 'cl-antofagasta': 5, 'cl-vallenar': 7, 'cl-la-serena': 10, 'cl-copiapo': 8, 'cl-chiloe': 5, 'cl-puerto-montt': 5, 'cl-chillan': 5, 'cl-valdivia': 5, 'cl-osorno': 5, 'cl-santiago': 10 };
 const reqVictorias = c => (S.visit[c.id] || c.id === S.home ? 0 : VIAJE_VICTORIAS[c.id] || 0);
 function reqViaje(c) { if (S.visit[c.id] || c.id === S.home || VIAJE_VICTORIAS[c.id]) return 0; return c.t === 3 ? 30 : c.t === 2 ? 10 : 0; }
-const puedeViajar = c => S.respeto >= reqViaje(c) && torneosPlaza() >= reqVictorias(c);
+const puedeViajar = c => cupoEn(c.id) || (S.respeto >= reqViaje(c) && torneosPlaza() >= reqVictorias(c));
 function viajar(cid) {
   const c = CIUDADES[cid];
   if (!c || cid === S.ciudad || c.pais !== S.pais || enTorneoPlaza()) return false;
   if (!puedeViajar(c)) return false;
+  const pasaje = costoViaje(cid);
+  if (sinPlata(pasaje)) return false;   // v152: viajar cuesta plata
+  S.plata -= pasaje;
   S.ciudad = cid; S.visit[cid] = 1;
   S.moral = clamp(S.moral - 3, 0, 100);
   avanzarSemana(1);
-  lg('Viajas a ' + c.n);
+  lg('Viajas a ' + c.n + ' (pasaje ' + pesos(pasaje) + ')');
   guardar();
   return true;
 }
@@ -1509,7 +1752,7 @@ function momentoDe(id) {   // determinista: depende de la persona y del periodo 
   return MOM_CACHE[k];
 }
 const momSemanas = id => MOM_PER - ((((S && S.wk) || 0) + hashStr('mo:' + id) % MOM_PER) % MOM_PER);   // semanas que le quedan a su momento actual
-const momYoId = () => 'yo:' + (S ? S.aka : ''), momYo = () => momentoDe(momYoId()), momD = m => (MOMS[m] || MOMS.normal).d;
+const momYoId = () => 'yo:' + (S ? S.aka : ''), momPega = () => !!(S && S.malo > (S.wk || 0)), momYo = () => (momPega() ? 'malo' : momentoDe(momYoId())), momD = m => (MOMS[m] || MOMS.normal).d;   // v152: tras trabajar, mal momento
 const momRivalDe = opp => (opp && opp.aka && opp.aka !== 'Panel de audición') ? momentoDe(opp.aka) : 'normal';
 /* Nivel efectivo (R): la media más lo que suma el momento. El PTB que se ve es ptbDe(R): no cambia el orden ni la dificultad, solo la escala (normal 15–17 · difícil 20–25 · media 75 = 30). */
 const trioDelta = opp => opp.ovr - (opp.trio[0].ovr + opp.trio[1].ovr) / 2;   // ajuste del trío: filtros de DEM (más difíciles) o veterano (más flojos)
@@ -1702,12 +1945,80 @@ function bPrep(st) {
   }
 }
 function bIniciaPrimero() { bPrep(B.pasos[0]); }
-function bElige(idx) {
+/* v150: MINIJUEGO DE PRECISIÓN. Al elegir una opción con chance (situación de batalla, chypher del torneo de plaza, situación de FU), antes de saber cómo salió,
+   aparece un punto sobre la foto en sombra: hay que tocarlo con precisión en 1 segundo. En el centro = Perfecto (+15 de chance), en el aro = Bien (+8);
+   fuera del punto o sin tocar = la chance de siempre. Después se te dice cómo te fue en el minijuego y recién ahí sale el resultado de la opción. */
+const MJ_MS = 1000, MJ_TOL = 32, MJ_PERF = [0.65, 1.45], MJ_PRONTO = 2.2, MJ_TOPE = 98, MJ_BONO = { perfecto: 15, bien: 8, fallo: 0, pronto: 0, tarde: 0 };   // v152: manda el TIEMPO (tamaño del aro al tocar; 1 = encima del punto)
+const MJ_ROT = { perfecto: '¡PERFECTO!', bien: '¡BIEN!', fallo: 'FALLASTE', pronto: '¡MUY PRONTO!', tarde: '¡TARDE!' };
+let MJ_OFF = false, MJ_TM = 0;   // MJ_OFF: apaga el minijuego (pruebas automáticas)
+const MJ_AVISO = '<p class="mj-aviso"><b>Ojo:</b> después de elegir habrá un minijuego de precisión: toca el punto de la foto justo cuando el aro llegue a él y ganas chance.</p>';
+const MJ_VACIA = '<div class="escena" style="aspect-ratio:16/9"></div>';
+const mjCh = (ch, bono) => (bono ? Math.max(ch, Math.min(MJ_TOPE, ch + bono)) : ch);   // chance con bonus, con tope y sin bajar nunca la de la opción
+const mjActivo = (tipo, st) => !!(U.mj && U.mj.tipo === tipo && (!st || st.sel === null));
+const mjCapa = () => `<div class="mj-capa" role="button" aria-label="Toca el punto con precisión"><i class="mj-aro" style="left:${U.mj.x}%;top:${U.mj.y}%"></i><i class="mj-pto" style="left:${U.mj.x}%;top:${U.mj.y}%"></i><span class="mj-ayuda">¡Toca cuando el aro llegue!</span><span class="mj-barra"></span></div>`;
+const mjFoto = foto => `<div class="mj-wrap">${foto}${mjCapa()}</div>`;
+const mjCap = (foto, on) => (on ? mjFoto(foto) : foto);
+const mjPanel = (nom, ch) => `<div class="panel tape fade stack-s"><span class="kicker">Minijuego de precisión</span><h2>¡Toca cuando el aro llegue!</h2><p class="small">Elegiste: <b>${nom}</b> (${ch}% de chance). El aro vacío se achica: toca el punto de la foto <b>justo cuando el aro lo alcance</b> (se pone verde) y suma +${MJ_BONO.perfecto} de chance. Un poco antes o después suma +${MJ_BONO.bien}. Si fallas o no alcanzas, queda la chance de siempre.</p></div>`;
+function mjTxt(r) {   // cómo te fue en el minijuego
+  if (!r) return '';
+  const sube = r.ch1 > r.ch0;
+  if (r.nivel === 'perfecto') return `<b>Minijuego · ¡Perfecto!</b> Tocaste justo cuando el aro llegó al punto: ${sube ? `+${r.ch1 - r.ch0} de chance (de ${r.ch0}% a ${r.ch1}%)` : `ya tenías la chance al tope (${r.ch0}%)`}.`;
+  if (r.nivel === 'bien') return `<b>Minijuego · ¡Bien!</b> Tocaste el punto un poco fuera de tiempo: ${sube ? `+${r.ch1 - r.ch0} de chance (de ${r.ch0}% a ${r.ch1}%)` : `ya tenías la chance al tope (${r.ch0}%)`}.`;
+  if (r.nivel === 'fallo') return `<b>Minijuego · Fallaste.</b> Tocaste fuera del punto: la chance se queda en ${r.ch0}%.`;
+  if (r.nivel === 'pronto') return `<b>Minijuego · Muy pronto.</b> Tocaste antes de que el aro llegara: la chance se queda en ${r.ch0}%.`;
+  return `<b>Minijuego · Tarde.</b> Pasó el segundo sin tocar el punto: la chance se queda en ${r.ch0}%.`;
+}
+const mjInfo = (nivel, ch0, bono) => (nivel ? { nivel, ch0, ch1: mjCh(ch0, bono) } : null);
+function mjLimpia() { clearTimeout(MJ_TM); U.mj = null; }
+function mjInicia(x) {   // x = { tipo: 'b' | 'c' | 'fu', i, g }
+  clearTimeout(MJ_TM);
+  U.mj = Object.assign({ x: 14 + Math.random() * 72, y: 20 + Math.random() * 60, hecho: false, px: null }, x);
+  render();
+  const c = document.querySelector('.mj-capa');
+  if (!c) { mjResuelve(''); return; }   // sin foto no hay minijuego: se resuelve normal
+  try { c.scrollIntoView({ block: 'center' }); } catch (e) { /* sin scroll */ }
+  MJ_TM = setTimeout(() => mjCierra('tarde', document.querySelector('.mj-capa')), MJ_MS);
+}
+const mjPide = x => { if (MJ_OFF) return false; mjInicia(x); return true; };
+function mjToca(cx, cy, capa) {
+  const m = U.mj; if (!m || m.hecho) return;
+  const r = capa.getBoundingClientRect(), d = Math.hypot(cx - (r.left + r.width * m.x / 100), cy - (r.top + r.height * m.y / 100));
+  m.px = [cx - r.left, cy - r.top];
+  const aro = capa.querySelector('.mj-aro'), s = aro.getBoundingClientRect().width / aro.offsetWidth;   // tamaño del aro en este instante
+  mjCierra(d > MJ_TOL ? 'fallo' : s > MJ_PRONTO ? 'pronto' : s >= MJ_PERF[0] && s <= MJ_PERF[1] ? 'perfecto' : 'bien', capa);
+}
+function mjCierra(nivel, capa) {
+  const m = U.mj; if (!m || m.hecho) return;
+  m.hecho = true; clearTimeout(MJ_TM);
+  if (capa) {
+    capa.classList.add('fin', 'mj-' + nivel);
+    capa.insertAdjacentHTML('beforeend', (m.px ? `<i class="mj-x" style="left:${m.px[0].toFixed(1)}px;top:${m.px[1].toFixed(1)}px"></i>` : '') + `<b class="mj-fb">${MJ_ROT[nivel]}</b>`);
+  }
+  MJ_TM = setTimeout(mjResuelve, 750, nivel);   // se ve cómo te fue y recién después sale el resultado de la opción
+}
+const mjVerRes = () => { try { const r = [...document.querySelectorAll('#app .panel.good, #app .panel.bad')].pop(); if (r) r.scrollIntoView({ block: 'center' }); } catch (e) { /* sin scroll */ } };   // tras el minijuego, baja a ver cómo salió
+function mjResuelve(nivel) {
+  const m = U.mj; U.mj = null; if (!m) return;
+  const bono = MJ_BONO[nivel] || 0;
+  if (m.tipo === 'b') { const st = B && B.pasos[B.i]; if (st && st.t === 'evento' && st.sel === null) bElige(m.i, bono, nivel); render(); mjVerRes(); }
+  else if (m.tipo === 'fu') { const F = S && S.fuc, st = F && F.pasos[F.i]; if (st && (st.t === 'sit' || st.t === 'short') && st.sel === null) fuElige(m.i, bono, nivel); render(); mjVerRes(); }
+  else if (m.tipo === 't') { if (S && S.talb) tallerElige(m.i, bono, nivel); render(); mjVerRes(); }
+  else if (m.tipo === 'c') { if (S && !S.torneo && U.chy !== null && U.chy !== undefined) chyHecho(m.g, bono, nivel); else render(); }
+}
+function chyHecho(g, bono, nivel) {   // inscribirse al torneo de plaza con (o sin) chypher; bono = lo ganado en el minijuego
+  const c = CHYPHER[g], mj = c ? mjInfo(nivel, chyChance(c), bono) : null;
+  const r = iniciarTorneoPlaza(S.ciudad, U.plaza, g, bono);
+  U.chy = null;
+  if (r) U.msg = (mj ? mjTxt(mj) + '<br>' : '') + (r.ch ? `Chypher con <b>${r.ch.n} · ${esc(r.ch.t)}</b>: <b>${r.ok ? 'salió bien' : 'salió mal'}.</b> ${r.txt}<br><span class="small">Orden del chypher: ${chyOrden(S.ciudad, U.plaza)}</span>` : 'Te inscribes al torneo sin hacer chypher.');
+  render(true);
+}
+function bElige(idx, bono, nivel) {
   const st = B.pasos[B.i];
   if (st.t !== 'evento' || st.sel !== null) return;
   const op = st.ops[idx];
   st.sel = idx;
-  st.ok = Math.random() * 100 < op.ch;
+  st.ok = Math.random() * 100 < mjCh(op.ch, bono);   // v150: el minijuego suma chance a esta opción
+  st.mj = mjInfo(nivel, op.ch, bono);
   st.antes = ventaja();
   B.shift += st.ok ? op.gana : -op.pierde;
   st.despues = ventaja();
@@ -1810,14 +2121,16 @@ function terminaBatalla(st) {
     if (!ctx.pz && S.tl && S.tl.k === 'circ' && !/^Panel/.test(o.aka)) S.tl.opps.push({ aka: o.aka, f: o.f, ovr: o.ovr, w: win });
     if (win && o.vis && !o.trio) { const b = o.ref ? 15 : 5; S.respeto += b; sum.extra.push(o.ref ? '¡Venciste a un referente internacional: ' + o.aka + '! (+' + b + ' Respeto)' : 'Venciste a un invitado: ' + o.aka + ' (' + (o.origen || '').toLowerCase() + '). +' + b + ' Respeto'); }
     const T0 = S.torneo, fl = !!(T0 && T0.sim && T0.fase === 'liga');   // jornada de FMS / Ascenso: al terminar sale la tabla
-    const m = torneoResultado(win);
+    const m = torneoResultado(win), lp = m.fin && m.info ? ligaTorneo(m.info.lugar) : null;   // v151: puntos de la tabla de la ciudad (antes de que pase la semana)
     rachaFinales(ctx, m);
     if (fl) sum.fms = { T: T0, j: T0.f };
     sum.msg = m.msg; sum.resp = m.resp; sum.fin = m.fin;
+    if (lp !== null) sum.extra.push(ligaTxt(lp, m.info));
     const tl = S.tl;
     if (m.fin && tl && tl.fin && !tl.pago) { sum.mvp = tl.k === 'pz' ? cierraMvp(tl) : cierraMvpCirc(tl); sum.resp += sum.mvp.resp; sum.tl = tl.k; }
     if (m.info && m.info.cid === 'plaza' && m.info.camp) sum.extra.push('¡Ahora eres campeón de plaza! Lo verás bajo tu carta.');
     if (m.fin) sum.temporada = finTemporada(m.info);
+    if (S.cupoMsg) { sum.extra.push(S.cupoMsg); delete S.cupoMsg; }   // v152
     lg((win ? 'Ganas' : 'Pierdes') + ' vs ' + o.aka + ' · ' + ctx.titulo);
   }
   if (!sum.temporada && ctx.kind !== 'torneo') avanzarSemana(1);   // los torneos se juegan el mismo día en que te inscribes: no pasan semanas
@@ -1846,6 +2159,8 @@ function iniciarTorneo(cid, ruta) {
   const rbi = cid === 'redbull' && ruta === 'intl';   // convocatoria al Red Bull Internacional
   if (rbi ? (S.torneo || !rbiListo()) : estadoCircuito(CIRC[cid]) !== 'listo') return false;
   if (cid === 'redbull' && ruta === 'gp' && !gpDisponible()) return false;   // Gladiadores del Puerto: solo desde Coquimbo / La Serena
+  if (sinPlata(COSTO_INSC)) return false;
+  S.plata -= COSTO_INSC;
   if (cid === 'fms') S.fmsQ = 0;   // la clasificación se usa al inscribirte
   if (!rbi) { S.edic[cid] = S.temp; if (cid === 'redbull') S.rbwk = S.wk || 0; }
   S.tl = { k: 'circ', cid, n: CIRC[cid].n, temp: S.temp, me: S.aka, opps: [], fin: false, mvp: null };
@@ -1929,7 +2244,7 @@ function cierraTorneo(campeon) {
   if (campeon) {
     if (T.cid === 'bazooka' && !S.bzl) { S.bzl = 1; lg('Ganaste el Draft: Dtoke se comunica contigo y ya estás en la Liga Bazooka.'); }
     if (!rbNacional(T)) S.tit[c.id] = (S.tit[c.id] || 0) + 1;   // el título de Red Bull es el del Internacional; el Nacional cuenta aparte (S.nac)
-    if (T.pz) { S.cpl = S.cpl || {}; const k = T.pz.cid + ':' + T.pz.pl; S.cpl[k] = (S.cpl[k] || 0) + 1; gpGana(T.pz); }   // campeón de plaza (Gladiadores del Puerto da el cupo de Red Bull)
+    if (T.pz) { S.cpl = S.cpl || {}; const k = T.pz.cid + ':' + T.pz.pl; S.cpl[k] = (S.cpl[k] || 0) + 1; gpGana(T.pz); cupoCampeon(T.pz); }   // campeón de plaza (Gladiadores del Puerto da el cupo de Red Bull)
   }
   if (T.pz) fuRacha(T, campeon);   // finales seguidas en plaza: abren FU
 }
@@ -2046,19 +2361,22 @@ function pzCampo(cid, pl, n) {
 const CHY_MEDIA = 50, CHY_BONO = 20;
 const chyMedia = () => !!S && ovrOf(S.stats) >= CHY_MEDIA;
 const chyChance = c => Math.min(95, c.ch + (chyMedia() ? CHY_BONO : 0));
-function iniciarTorneoPlaza(cid, pl, g) {
+function iniciarTorneoPlaza(cid, pl, g, bono) {
   if (!S || S.torneo || S.ciudad !== cid || !plazas(cid)[pl] || demCerrada(plazas(cid)[pl]) || inmCerrada(plazas(cid)[pl])) return null;   // cualquiera puede inscribirse (DEM battles pide 15 torneos ganados en plaza)
-  const pz = plazas(cid)[pl], ch = CHYPHER[g] || null;
-  const ok = ch ? Math.random() * 100 < chyChance(ch) : false, ef = ch ? (ok ? ch.ok : ch.ko) : {};
-  const sf = SIN_FILTROS.includes(cid), campo = pzCampo(cid, pl, sf ? 15 : 23);   // sin filtros: tú + 15 van directo a octavos
+  const pz = plazas(cid)[pl], ch = CHYPHER[g] || null, cuota = costoInsc(cid, pz.n);
+  if (sinPlata(cuota)) return null;
+  S.plata -= cuota;
+  const ok = ch ? Math.random() * 100 < mjCh(chyChance(ch), bono) : false, ef = ch ? (ok ? ch.ok : ch.ko) : {};
+  const cupo = cupoDe(cid, pz.n), sf = SIN_FILTROS.includes(cid), campo0 = pzCampo(cid, pl, sf ? 15 : 23), campo = cupo ? campo0.map(cupoRival) : campo0;   // sin filtros: tú + 15 van directo a octavos · v152: fecha de cupo
+  if (cupo) S.cupos = S.cupos.filter(c => c !== cupo);
   const gInv = campo.find(x => x.vis); if (gInv) { if (gInv.ref) S.invR = Math.floor((S.wk || 0) / 60); else S.invV = Math.floor((S.wk || 0) / 4); }   // este invitado ya compitió: no vuelve a salir hasta su próxima llegada
   S.pzu = (S.pzu || []).concat(campo.map(x => x.id)).slice(-46);
   S.torneo = { cid: 'plaza', temp: S.temp, si: 0, r: sf ? 1 : 0, won: 0, f: 0, pts: 0, fase: 'liga', npcs: [], tabla: null, opp: null, semiOpp: null, usados: [],
-    pz: { cid, pl, n: pz.n, pos: pz.pos, K: ordenPlazas(cid).length, g: ch ? g : -1, ok, fb: ef.f || 0, rb: ef.r || 0, txt: ch ? (ok ? ch.oktx : ch.kotx) : '', c: campo, q: sf ? [null].concat(campo) : null, sf: sf ? 1 : 0 } };
+    pz: { cid, pl, n: pz.n, pos: pz.pos, K: ordenPlazas(cid).length, g: ch ? g : -1, ok, fb: ef.f || 0, rb: ef.r || 0, txt: ch ? (ok ? ch.oktx : ch.kotx) : '', c: campo, q: sf ? [null].concat(campo) : null, sf: sf ? 1 : 0, cupo: cupo ? 1 : 0, fi: ligaFi() } };
   S.tl = { k: 'pz', cid, pl, n: pz.n, temp: S.temp, me: S.aka, c: campo, gr: [], rs: [], pf: {}, np: {}, fin: false, champ: null, mvp: null, sf: sf ? 1 : 0 };
   circPlaza();
   S.respeto += ef.resp || 0; S.moral = clamp(S.moral + (ef.moral || 0), 0, 100);
-  lg('Te inscribes en el torneo de ' + pz.n + (ch ? ' · chypher ' + ch.n + (ok ? ' (salió bien)' : ' (salió mal)') : ''));
+  lg('Te inscribes en el torneo de ' + pz.n + (cupo ? ' con tu cupo' : '') + (cuota ? ' (' + pesos(cuota) + ')' : ' (gratis)') + (ch ? ' · chypher ' + ch.n + (ok ? ' (salió bien)' : ' (salió mal)') : ''));
   if (ch && ch.sem) avanzarSemana(ch.sem);
   guardar();
   return { ok, ch, ef, txt: S.torneo.pz.txt };
@@ -2574,8 +2892,8 @@ function vistaRb() {
 /* Tarjeta de Red Bull en Circuitos: dos vías por temporada (solo Chile tiene Gladiadores del Puerto) */
 function rbBotones() {
   const cl = S.pais === 'cl', aqui = gpDisponible();
-  return `<div class="stack-s" style="margin-top:8px"><button class="btn sm block" data-a="inscribir" data-c="redbull" data-ruta="aud">Hacer la audición</button>` + (cl
-    ? `<button class="btn ghost sm block" data-a="inscribir" data-c="redbull" data-ruta="gp"${aqui ? '' : ' disabled'}>${gpCupo() ? 'Usar mi cupo de ' + GP_N + ' (directo al Nacional)' : 'Cupo en ' + GP_N}</button>${aqui ? '' : `<p class="small mute">${GP_N} se juega en Coquimbo / La Serena (también es una plaza que cada temporada da un cupo): viaja allá para inscribirte.</p>`}` : '')
+  return `<div class="stack-s" style="margin-top:8px"><button class="btn sm block" data-a="inscribir" data-c="redbull" data-ruta="aud">Hacer la audición · ${pesos(COSTO_INSC)}</button>` + (cl
+    ? `<button class="btn ghost sm block" data-a="inscribir" data-c="redbull" data-ruta="gp"${aqui ? '' : ' disabled'}>${gpCupo() ? 'Usar mi cupo de ' + GP_N + ' (directo al Nacional)' : 'Cupo en ' + GP_N} · ${pesos(COSTO_INSC)}</button>${aqui ? '' : `<p class="small mute">${GP_N} se juega en Coquimbo / La Serena (también es una plaza que cada temporada da un cupo): viaja allá para inscribirte.</p>`}` : '')
     + `<p class="small mute">${cl ? `Solo puedes intentar una vía (audición o ${GP_N}) cada ${RB_ESPERA} semanas. Si clasificas por cualquiera de las dos, juegas el Red Bull Nacional.` : `Solo puedes hacer la audición cada ${RB_ESPERA} semanas. Si quedas seleccionado, juegas el nacional.`}</p></div>`;
 }
 function rbUltimo() {
@@ -2638,7 +2956,7 @@ function rbiOpp() {
   const x = pick(c.length ? c : R.c); R.u.push(x.id);
   return Object.assign({}, x);
 }
-const rbiBoton = () => '<button class="btn spray block" data-a="inscribir" data-c="redbull" data-ruta="intl">Ir a Red Bull Internacional</button>';
+const rbiBoton = () => `<button class="btn spray block" data-a="inscribir" data-c="redbull" data-ruta="intl">Ir a Red Bull Internacional · ${pesos(COSTO_INSC)}</button>`;
 const rbiTag = e => (e === 'convocado' ? '<span class="tag win">Convocado al Internacional</span>' : `<span class="tag warn">Convocatoria en ${rbiSem()} ${rbiSem() === 1 ? 'semana' : 'semanas'}</span>`);
 const rbiCard = e => (e === 'convocado'
   ? `<div class="stack-s" style="margin-top:8px">${rbiBoton()}<p class="small mute">Cuadro de 32 que empieza en 16avos de final, con sorteo de llaves de Cayu, 5 jurados (Piezas, Blazzt, Arkano, Papo y Hadrian) y situaciones exclusivas de Red Bull.</p></div>`
@@ -3481,7 +3799,8 @@ const fuTitulo = () => `<div class="fu-ti"><b>${esc(S.aka)}</b>${FU().slog ? `<s
 
 function fuInicia() {
   if (S.fuc) return true;
-  if (fuEstado() !== 'listo' || !FU().slog) return false;
+  if (fuEstado() !== 'listo' || !FU().slog || sinPlata(COSTO_INSC)) return false;
+  S.plata -= COSTO_INSC;
   const F = { nv: fuNivel(), yo: 0, bats: [], buenos: [], bono: 0, pasos: [], i: 0, rend: 0, hl: 0, sh: 0 };
   fuArma(F); F.pasos = fuPasos(F);
   S.fuc = F; lg('Daniels te invita a FU: ' + FU_ETAPAS[F.nv].n + '.'); guardar();
@@ -3551,11 +3870,11 @@ function fuTrasBatalla() {
   if (F.pasos[F.i].t === 'cierre' && !F.res) fuResumen(F);
   guardar();
 }
-function fuElige(i) {
+function fuElige(i, bono, nivel) {
   const F = S.fuc, st = F.pasos[F.i];
   if (!st || (st.t !== 'sit' && st.t !== 'short') || st.sel !== null) return;
   const op = st.ops[i];
-  st.sel = i; st.ok = Math.random() * 100 < op.ch;
+  st.sel = i; st.ok = Math.random() * 100 < mjCh(op.ch, bono); st.mj = mjInfo(nivel, op.ch, bono);
   if (st.t === 'sit') F.bono = (F.bono || 0) + (st.ok ? op.gana : -op.pierde); else if (st.ok) F.sh = 1;
   st.rtx = st.ok ? st.ev.ok : st.ev.ko;
   guardar();
@@ -3623,9 +3942,11 @@ function vFu() {
   } else if (st.t === 'toca') {
     h += fuEscena('f1', 'Te toca: ' + S.aka, fuPlaca()) + `<div class="panel tape fade stack-s"><span class="kicker">Orden del cypher · turno ${fuTurnoCy(F)} de ${F.cy.length}</span><h2>Te toca</h2><p>Entras al círculo: <b>${esc(S.aka)}</b>${FU().slog ? ' · ' + esc(FU().slog) : ''}.</p></div>${sig()}`;
   } else if (st.t === 'sit' || st.t === 'short') {
+    const mjOn = mjActivo('fu', st);
+    if (mjOn) h += mjFoto(fuEscena('f1', 'Cypher de FU en sombra'));
     h += `<div class="panel tape fade stack-s"><span class="kicker">${st.t === 'short' ? 'Después de tu turno' : 'Situación del cypher'}</span><h2>${esc(st.ev.t)}</h2><p>${esc(st.ev.d)}</p></div>`;
-    h += '<div class="list">' + st.ops.map((op, i) => opHtml(op, i, 'fu-op', st.sel, st.t === 'short' ? 'Depende de ' + STAT[op.k].n + ' y de tu rendimiento · si sale bien, tu short despega' : '')).join('') + '</div>';
-    if (st.sel !== null) h += `<div class="panel ${st.ok ? 'good' : 'bad'} fade stack-s"><span class="tag ${st.ok ? 'win' : 'lose'}" style="align-self:flex-start">${st.ok ? 'Sale bien' : 'Sale mal'}</span><p style="font-size:18px;font-weight:600">${esc(st.rtx)}</p></div>${sig()}`;
+    h += mjOn ? mjPanel(esc(st.ops[U.mj.i].txt), st.ops[U.mj.i].ch) : (st.sel === null && !MJ_OFF ? MJ_AVISO : '') + '<div class="list">' + st.ops.map((op, i) => opHtml(op, i, 'fu-op', st.sel, st.t === 'short' ? 'Depende de ' + STAT[op.k].n + ' y de tu rendimiento · si sale bien, tu short despega' : '')).join('') + '</div>';
+    if (st.sel !== null) h += `<div class="panel ${st.ok ? 'good' : 'bad'} fade stack-s"><span class="tag ${st.ok ? 'win' : 'lose'}" style="align-self:flex-start">${st.ok ? 'Sale bien' : 'Sale mal'}</span><p style="font-size:18px;font-weight:600">${esc(st.rtx)}</p>${st.mj ? '<p class="small">' + mjTxt(st.mj) + '</p>' : ''}</div>${sig()}`;
   } else if (st.t === 'turno') {
     const ci = F.cy.indexOf('U'), ant = F.cy[ci - 1], sg = F.cy[ci + 1];
     h += `<div class="panel tape fade stack-s"><span class="kicker">${esc(et.n)} · cypher · turno ${ci + 1} de ${F.cy.length}</span><h2>${esc(S.aka)} · tu turno</h2><p>Mismo beat para todos. Improvisas <b>8 o 16 barras</b>: tú eliges.${ant ? ' Improvisa antes que tú: <b>' + esc(fuNom(ant)) + '</b>.' : ' Eres el primero del círculo.'}${sg ? ' Después de ti: <b>' + esc(fuNom(sg)) + '</b>.' : ' Eres el último del círculo.'}</p>
@@ -3672,7 +3993,7 @@ function fuCard() {
     h += `<p class="small mute">Tu slogan: «${esc(f.slog)}» · ${f.n} participaci${f.n === 1 ? 'ón' : 'ones'} · ${f.hl} highlight${f.hl === 1 ? '' : 's'}${f.sh ? ' · ' + f.sh + ' short' + (f.sh > 1 ? 's' : '') : ''}</p>`;
     if (e === 'listo') h += `<div class="panel tape stack-s"><span class="kicker">Daniels · organizador de FU</span><p>«${esc(S.aka)}, te vuelvo a invitar. ¿Quieres cambiar tu slogan para esta vez?»</p>
       <label class="f" for="slogan">Tu slogan<input id="slogan" type="text" maxlength="32" autocomplete="off" spellcheck="false" value="${esc(U.slog || f.slog)}"></label>
-      <p class="small lose" id="err-slogan"></p><button class="btn ghost block" data-a="fu-slogan">Cambiar slogan</button></div><button class="btn spray block" data-a="fu-ir">Aceptar la invitación de Daniels</button>`;
+      <p class="small lose" id="err-slogan"></p><button class="btn ghost block" data-a="fu-slogan">Cambiar slogan</button></div><button class="btn spray block" data-a="fu-ir">Aceptar la invitación de Daniels · ${pesos(COSTO_INSC)}</button>`;
     else if (e === 'curso') h += `<button class="btn spray block" data-a="fu-ir">Continuar el cypher</button>`;
   }
   return h;
@@ -3691,7 +4012,7 @@ const ACT_FU = {
   'fu-ir'() {
     const el = $('#slogan'), nv = String((el && el.value) || '').trim().replace(/\s+/g, ' ').slice(0, 32);   // si cambiaste el slogan y aceptas directo, también se guarda
     if (!S.fuc && FU().slog && nv.length >= 3 && nv !== FU().slog) { FU().slog = nv; lg('Cambias tu slogan para FU: «' + nv + '»'); U.slog = ''; }
-    if (!S.fuc && !iniciarTorneo('fu')) return; U.screen = 'fu'; render(true); },
+    if (!S.fuc && !iniciarTorneo('fu')) { if (sinPlata(COSTO_INSC)) { U.msg = SIN_PLATA(COSTO_INSC); render(true); } return; } U.screen = 'fu'; render(true); },
   'fu-sig'() {
     const F = S.fuc; if (!F) return;
     if (F.pasos[F.i].t === 'cierre') return;
@@ -3699,7 +4020,7 @@ const ACT_FU = {
     if (F.pasos[F.i].t === 'cierre' && !F.res) fuResumen(F);
     guardar(); render(true);
   },
-  'fu-op'(d) { fuElige(+d.i); render(); },
+  'fu-op'(d) { if (!mjPide({ tipo: 'fu', i: +d.i })) { fuElige(+d.i); render(); } },
   'fu-cy'(d) { fuEmpiezaCy(+d.b); U.screen = 'batalla'; render(true); },
   'fu-lucha'() { fuEmpiezaBatalla(); U.screen = 'batalla'; render(true); },
   'fu-fin'() { fuCierra(); U.screen = 'hub'; U.tab = 'circuitos'; U.plaza = null; U.msg = 'FU terminado. Revisa tu palmarés en Perfil.'; render(true); },
@@ -4088,9 +4409,10 @@ const ICONOS = {
   extra: '<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.1-.4-1.2.3-2.4 1.6-2.4H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>',
   perfil: '<rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.7-2.2 3-2.2s2.5.7 3 2.2M14 10h4M14 13h3"/>',
   tabla: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M9 9v11"/>',
-  videos: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>'
+  videos: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',
+  trabajo: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M3 12.5h18"/>'
 };
-const TABS = [['plazas', 'Plazas'], ['entrenar', 'Entrenar'], ['circuitos', 'Circuitos'], ['extra', 'Extra'], ['perfil', 'Perfil'], ['tabla', 'Tabla'], ['videos', 'Videos']];
+const TABS = [['plazas', 'Plazas'], ['entrenar', 'Entrenar'], ['trabajo', 'Trabajo'], ['circuitos', 'Circuitos'], ['extra', 'Extra'], ['perfil', 'Perfil'], ['tabla', 'Tabla'], ['videos', 'Videos']];
 /* Fondo del juego: se guarda aparte de la partida (en este navegador) para que siga igual al empezar otra carrera. */
 const FONDOS = [['auto', 'Original', '#000000'], ['azul', 'Azul', '#0B2A5B'], ['rojo', 'Rojo', '#5A0F12'], ['verde', 'Verde', '#0D3B26'], ['morado', 'Morado', '#2E1458'], ['amarillo', 'Amarillo', '#F2D24B']];
 /* Tablas de la liga: siempre si participas en una competición; si no participas, solo con la opción activada (Extra, abajo) */
@@ -4338,8 +4660,8 @@ function estado(sinSem) {
   return `<div class="panel estado"><div class="top"><span class="who">${esc(S.aka)}</span><span class="kicker">Temporada ${S.temp}</span><button class="gbtn" data-a="guardar-ya" aria-label="Guardar partida">💾 Guardar</button></div>
     <div class="pair"><div><div class="k"><span>Moral</span><span>${S.moral}</span></div><span class="meter moral"><i style="width:${S.moral}%"></i></span></div>
     <div><div class="k"><span>Respeto</span><span>${S.respeto}</span></div><span class="meter resp"><i style="width:${progRango()}%"></i></span></div></div>
-    <p class="small"><b>${rango(S.respeto)}</b> · ${p.f} ${esc(c.n)}</p>
-    <p class="small mute">Batallas de plaza: ${(S.plz || 0) % PLZ_N}/${PLZ_N} para +1 en todas las stats · Torneos ganados en plaza: ${torneosPlaza()}</p></div>${rbiAviso()}`;
+    <p class="small"><b>${rango(S.respeto)}</b> · ${p.f} ${esc(c.n)} · <span class="plata">💵 ${pesos(S.plata || 0)}</span></p>
+    <p class="small mute">Batallas de plaza: ${(S.plz || 0) % PLZ_N}/${PLZ_N} para +1 en todas las stats · Torneos ganados en plaza: ${torneosPlaza()}</p></div>${rbiAviso()}${cupoAviso()}`;
 }
 /* Aviso corto abajo en la pantalla: se ve aunque estés más abajo en la página. */
 function aviso(t) {
@@ -4352,7 +4674,7 @@ const etqPre = v => (v >= V_SEG ? ['win', 'Favorito claro'] : v >= 1.5 ? ['win',
 const probTag = o => { const v = vDe(o, 0), [c, t] = etqPre(v); return `<span class="tag ${c}">${fmtPts(v)} pts · ${t}</span>`; };
 const etqAud = v => (v >= V_SEG ? ['win', 'Selección asegurada'] : v > 0 ? ['win', 'Vas bien'] : v > -V_SEG ? ['warn', 'Ajustado'] : ['lose', 'No te seleccionan']);
 const momTag = (m, rival) => { const o = MOMS[m] || MOMS.normal, c = m === 'normal' ? 'mute' : (rival ? (m === 'malo' ? 'win' : 'lose') : (m === 'malo' ? 'lose' : 'win')); return `<span class="tag ${c}">${o.n}</span>`; };
-const momPerfil = () => { const id = momYoId(), m = momYo(), o = MOMS[m], sem = momSemanas(id); return `<p class="small mom-yo"><b>Tu momento:</b> ${momTag(m, false)} ${m === 'normal' ? '' : esc(o.yo) + ' '}<span class="mute">Cambia en ${sem} ${sem === 1 ? 'semana' : 'semanas'}.</span></p>`; };
+const momPerfil = () => { const id = momYoId(), m = momYo(), o = MOMS[m], sem = momPega() ? S.malo - (S.wk || 0) : momSemanas(id); return `<p class="small mom-yo"><b>Tu momento:</b> ${momTag(m, false)} ${m === 'normal' ? '' : esc(o.yo) + ' '}<span class="mute">Cambia en ${sem} ${sem === 1 ? 'semana' : 'semanas'}.</span></p>`; };
 const panelMoms = ctx => {   // v138: el momento de cada competidor se ve en cómo va tu batalla
   if (ctx.fu || ctx.aud || !B) return '';
   const riv = (ctx.trio || [B.opp]).filter(x => x && x.aka), fila = (nom, m, rival) => `<div class="mom-row"><b>${esc(nom)}</b>${momTag(m, rival)}</div>` + (m === 'normal' ? '' : `<div class="mom-tx">${esc(rival ? MOMS[m].tx : MOMS[m].yo)}</div>`);
@@ -4405,13 +4727,13 @@ function panelPlazaTorneo(pl) {
   if (inmCerrada(pl)) return `<div class="panel stack-s lg-card" style="margin-bottom:14px">${lgBg('li')}<h3>Liga Inmortal · torneo cerrado</h3><p class="small">A la Liga Inmortal se entra <b>ganando ${INM_REQ} torneos de plaza</b> (campeón de la plaza). Llevas <b>${torneosPlaza()}</b>, te faltan <b>${INM_REQ - torneosPlaza()}</b>. Ganar batallas sueltas no cuenta y el Respeto no la abre.</p></div>`;
   if (demCerrada(pl)) return `<div class="panel stack-s" style="margin-bottom:14px"><h3>Torneo cerrado</h3><p class="small">${esc(pl.n)} es un parque del tamaño de un circuito: para participar hacen falta <b>${DEM.req} torneos ganados en plaza</b>. Llevas ${torneosPlaza()}, te faltan ${DEM.req - torneosPlaza()}. Cada torneo de plaza que ganas (campeón de la plaza) suma uno; ganar batallas sueltas no cuenta.</p></div>`;
   if (U.chy === pl.i) {
-    return `<div class="stack-s fade" style="margin-bottom:14px">${escena('chypher', pl.n, { alt: 'Chypher en la plaza antes del torneo', plano: esDem(S.ciudad, pl.i) ? 'dem1' : 'plaza' })}<div class="panel tape stack-s"><span class="kicker">Antes de empezar el torneo</span><h2>¿Quieres hacer un chypher con los siguientes grupos?</h2>
+    return `<div class="stack-s fade" style="margin-bottom:14px">${mjCap(escena('chypher', pl.n, { alt: 'Chypher en la plaza antes del torneo', plano: esDem(S.ciudad, pl.i) ? 'dem1' : 'plaza' }), mjActivo('c'))}<div class="panel tape stack-s"><span class="kicker">Antes de empezar el torneo</span><h2>¿Quieres hacer un chypher con los siguientes grupos?</h2>
       <p class="small"><b>Un chypher no es una batalla:</b> no hay rival ni votos. Se forma un círculo, se sigue el orden y cada uno rapea en su turno. Cada grupo tiene su chance de que lo sigas bien y salga bien${chyMedia() ? ` (con tu media de ${ovrOf(S.stats)} tienes +${CHY_BONO} puntos de chance)` : `. Con ${CHY_MEDIA} de media o más sube +${CHY_BONO} puntos la chance (tú tienes ${ovrOf(S.stats)})`}. Si sale bien, llegas con chances extra ${SIN_FILTROS.includes(S.ciudad) ? 'a octavos, tu primera ronda (aquí no hay filtros)' : 'a los filtros'}.</p></div>
-      <div class="list">${CHYPHER.map((c, i) => `<button class="op" data-a="chy-elige" data-g="${i}"><div class="ch">${chyChance(c)}%<small>SALE BIEN</small></div><div class="tx"><b>${c.n} · ${esc(c.t)}</b><span>${c.d}<br>Si sale bien: ${efectoTxt(c.ok)}. Si sale mal: ${efectoTxt(c.ko)}.${c.sem ? ' Cuesta ' + c.sem + ' semana.' : ''}</span></div></button>`).join('')}</div>
-      <button class="btn ghost block" data-a="chy-elige" data-g="-1">Prefiero no hacer chypher</button><button class="btn ghost block" data-a="chy-cancela">Cancelar</button></div>`;
+      ${mjActivo('c') ? mjPanel(CHYPHER[U.mj.g].n + ' · ' + esc(CHYPHER[U.mj.g].t), chyChance(CHYPHER[U.mj.g])) : `${MJ_OFF ? '' : MJ_AVISO}<div class="list">${CHYPHER.map((c, i) => `<button class="op" data-a="chy-elige" data-g="${i}"><div class="ch">${chyChance(c)}%<small>SALE BIEN</small></div><div class="tx"><b>${c.n} · ${esc(c.t)}</b><span>${c.d}<br>Si sale bien: ${efectoTxt(c.ok)}. Si sale mal: ${efectoTxt(c.ko)}.${c.sem ? ' Cuesta ' + c.sem + ' semana.' : ''}</span></div></button>`).join('')}</div>
+      <button class="btn ghost block" data-a="chy-elige" data-g="-1">Prefiero no hacer chypher</button><button class="btn ghost block" data-a="chy-cancela">Cancelar</button>`}</div>`;
   }
   return `<div class="panel stack-s" style="margin-bottom:14px"><h3>Torneo de la plaza</h3><p class="small">${esDem(S.ciudad, pl.i) ? 'Entran 24 raperos de ' + esc(pl.n) + ' y de todas las ciudades con lista real de raperos: los filtros están abiertos a todos, así que pasarlos es muy difícil (tus dos rivales de grupo son de lo más fuerte de afuera). Los seis reyes del circuito siempre están. Desde octavos tus batallas quedan grabadas y una semana después sale el video.' : 'Entran 24 raperos distintos, de ' + esc(CIUDADES[S.ciudad].n) + ' más los invitados de la edición, incluidos los campeones de plaza.'} Si lo ganas, quedas como campeón de plaza. Filtros en grupos de 3 (pasan 2), después octavos, cuartos, semifinal y final: llegan 16 a octavos. Al terminar se cierra la temporada.</p>
-    <button class="btn spray block" data-a="chy-abrir" data-i="${pl.i}">Inscribirme al torneo</button></div>${ultimoTorneo()}`;
+    <button class="btn spray block" data-a="chy-abrir" data-i="${pl.i}"${sinPlata(costoInsc(S.ciudad, pl.n)) ? ' disabled' : ''}>Inscribirme al torneo · ${costoInsc(S.ciudad, pl.n) ? pesos(costoInsc(S.ciudad, pl.n)) : 'gratis (menor de 18)'}</button>${sinPlata(costoInsc(S.ciudad, pl.n)) ? `<p class="small lose">${SIN_PLATA(costoInsc(S.ciudad, pl.n))}</p>` : ''}</div>${ultimoTorneo()}`;
 }
 const etiquetaRival = v => (v >= V_SEG ? 'rival fácil' : v >= 1.5 ? 'rival accesible' : v > -1.5 ? 'rival parejo' : v > -V_SEG ? 'rival difícil' : 'rival muy difícil');
 function listaFama() {
@@ -4560,19 +4882,19 @@ function tPlazas() {
   const c = CIUDADES[S.ciudad], pa = PAIS[S.pais], pls = plazas(S.ciudad), ros = roster(S.ciudad);
   let h = carta() + estado() + avisoVisita();
   if (U.plaza === null) {
-    h += `<div class="sec"><h2>Elige tu plaza</h2><p class="mute small" style="margin-bottom:12px">Aquí ya no se reta a nadie: en cada parque solo te inscribes a su torneo.</p><div class="list">` + pls.map(pl => {
+    h += `<div class="sec"><h2>Elige tu plaza</h2><p class="mute small" style="margin-bottom:12px">Aquí ya no se reta a nadie: en cada parque solo te inscribes a su torneo.</p>${tallerAviso()}<div class="list">` + pls.map(pl => {
       const cp = (S.cpl || {})[S.ciudad + ':' + pl.i];
-      return `<button class="item lg-card pl-glow" style="${plGlowSt(logoK(pl.n), pl.i)}" data-a="plaza" data-i="${pl.i}">${lgBg(logoK(pl.n))}${PL_RING}<div class="grow"><div class="t">${plz(pl.n)}</div><div class="s">${pl.k} · ${cp ? 'campeón de plaza' + (cp > 1 ? ' ×' + cp : '') : demCerrada(pl) ? '🔒 se abre con ' + DEM.req + ' torneos ganados en plaza (llevas ' + torneosPlaza() + ')' : inmCerrada(pl) ? '🔒 se abre con ' + INM_REQ + ' torneos ganados en plaza (llevas ' + torneosPlaza() + ')' : 'torneo abierto'}</div></div>${cp ? '<span class="tag fill">Campeón</span>' : ''}<span class="go">›</span></button>`;
+      return `<button class="item lg-card pl-glow" style="${plGlowSt(logoK(pl.n), pl.i)}" data-a="plaza" data-i="${pl.i}">${lgBg(logoK(pl.n))}${PL_RING}<div class="grow"><div class="t">${plz(pl.n)}</div><div class="s">${pl.k} · ${cp ? 'campeón de plaza' + (cp > 1 ? ' ×' + cp : '') : demCerrada(pl) ? '🔒 se abre con ' + DEM.req + ' torneos ganados en plaza (llevas ' + torneosPlaza() + ')' : inmCerrada(pl) ? '🔒 se abre con ' + INM_REQ + ' torneos ganados en plaza (llevas ' + torneosPlaza() + ')' : 'torneo abierto'}${cupoDe(S.ciudad, pl.n) ? ' · <b>🎟 tu cupo</b>' : pl.i === 0 && CUPO_FECHAS.includes(ligaFi()) ? ' · <b>⭐ fecha de cupo</b>' : ''}${pl.n === TALLER_PZ && S.ciudad === TALLER_CID && tallerPuede() && tallerListo() ? ' · <b>Taller de Acertijo</b>' : ''}</div></div>${cp ? '<span class="tag fill">Campeón</span>' : ''}<span class="go">›</span></button>`;
     }).join('') + '</div></div>';
   } else {
     const pl = pls[U.plaza];
-    h += `<div class="sec lg-card">${lgBg(logoK(pl.n))}<button class="btn ghost sm" data-a="plaza-back">‹ Plazas</button><h2 style="margin-top:12px">${plz(pl.n)}</h2><p class="mute small" style="margin:4px 0 12px">${pl.k} · aquí ya no se reta a nadie: solo se compite en el torneo del parque. El torneo se juega el mismo día en que te inscribes: dura un día, no cierra la temporada (una temporada son ${SEM_ANIO} semanas) y mientras compites no puedes entrenar, descansar ni viajar.</p>${panelPlazaTorneo(pl)}</div>`;
+    h += `<div class="sec lg-card">${lgBg(logoK(pl.n))}<button class="btn ghost sm" data-a="plaza-back">‹ Plazas</button><h2 style="margin-top:12px">${plz(pl.n)}</h2><p class="mute small" style="margin:4px 0 12px">${pl.k} · aquí ya no se reta a nadie: solo se compite en el torneo del parque. El torneo se juega el mismo día en que te inscribes: dura un día, no cierra la temporada (una temporada son ${SEM_ANIO} semanas) y mientras compites no puedes entrenar, descansar ni viajar.</p>${pl.n === TALLER_PZ ? panelTaller() : ''}${cupoPanel(pl)}${panelPlazaTorneo(pl)}</div>`;
   }
-  h += `<div class="sec"><h2>Viajar por ${esc(pa.n)}</h2><p class="mute small" style="margin-bottom:12px">Cambia de ciudad para inscribirte en los torneos de sus parques. Viajar cuesta una semana. Para llegar por primera vez a algunas ciudades hacen falta torneos ganados en plaza (llevas ${torneosPlaza()}); a las demás, Respeto.</p>`;
+  h += `<div class="sec"><h2>Viajar por ${esc(pa.n)}</h2><p class="mute small" style="margin-bottom:12px">Cambia de ciudad para inscribirte en los torneos de sus parques. Viajar cuesta una semana y el pasaje en pesos. Para llegar por primera vez a algunas ciudades hacen falta torneos ganados en plaza (llevas ${torneosPlaza()}); a las demás, Respeto.</p>`;
   if (!U.viaje) h += `<button class="btn ghost block" data-a="viaje">Ver ciudades</button>`;
   else h += '<div class="list">' + pa.ciudades.filter(x => x.id !== S.ciudad).map((x, ix) => {
-    const rq = reqViaje(x), rv = reqVictorias(x), ok = puedeViajar(x), dz = plazaDificil(x.id), kz = dz ? logoK(dz.n, x.id) : null;   // v147: la plaza más difícil de la ciudad, con su logo y su brillo
-    return `<button class="item lg-card pl-glow" data-a="viajar" data-c="${x.id}"${ok ? '' : ' disabled'} style="${plGlowSt(kz, ix)}${ok ? '' : ';opacity:.7;cursor:not-allowed'}">${lgBg(kz)}${PL_RING}<div class="grow"><div class="t">${esc(x.n)}</div>${dz ? '<div class="s">Plaza más difícil: <b>' + plz(dz.n, x.id) + '</b></div>' : ''}<div class="s">${TAM[x.t]}${ok ? '' : rv && torneosPlaza() < rv ? ' · requiere ' + rv + ' torneos ganados en plaza (llevas ' + torneosPlaza() + ')' : ' · requiere ' + rq + ' de Respeto'}</div></div><span class="go">${ok ? '›' : ''}</span></button>`;
+    const rq = reqViaje(x), rv = reqVictorias(x), pas = costoViaje(x.id), ok = puedeViajar(x) && !sinPlata(pas), dz = plazaDificil(x.id), kz = dz ? logoK(dz.n, x.id) : null;   // v147: la plaza más difícil de la ciudad, con su logo y su brillo
+    return `<button class="item lg-card pl-glow" data-a="viajar" data-c="${x.id}"${ok ? '' : ' disabled'} style="${plGlowSt(kz, ix)}${ok ? '' : ';opacity:.7;cursor:not-allowed'}">${lgBg(kz)}${PL_RING}<div class="grow"><div class="t">${esc(x.n)}</div>${dz ? '<div class="s">Plaza más difícil: <b>' + plz(dz.n, x.id) + '</b></div>' : ''}<div class="s">${TAM[x.t]}${cupoEn(x.id) ? ' · <b>🎟 tienes cupo</b>' : ''} · pasaje <b>${pesos(pas)}</b>${ok ? '' : puedeViajar(x) ? ' · no te alcanza' : rv && torneosPlaza() < rv ? ' · requiere ' + rv + ' torneos ganados en plaza (llevas ' + torneosPlaza() + ')' : ' · requiere ' + rq + ' de Respeto'}</div></div><span class="go">${ok ? '›' : ''}</span></button>`;
   }).join('') + '</div>';
   return h + '</div>';
 }
@@ -4581,11 +4903,11 @@ function tPlazas() {
 function tEntrenar() {
   const desc = `<div class="sec"><h2>Descansar</h2><div class="panel stack-s"><p>Una semana libre para recuperar la cabeza. Sube la moral y mejora tu rendimiento en las batallas.</p><button class="btn ghost block" data-a="descansar">Descansar una semana (+22 moral)</button></div></div>`;
   if (!U.entOk) return estado() + `<div class="sec"><h2>Entrenar</h2><div class="panel tape stack-s"><span class="kicker">Antes de entrenar</span><p style="font-size:19px;font-weight:700">Te sale mucho más conveniente ser más constante en plaza que entrenar.</p><p class="small">Para subir 1 punto de un stat hacen falta ${necesita()} sesiones y en todo el juego (entrenando, torneos de plaza y circuitos) solo puedes subir ${trnMax()} puntos por stat cada año (${TRN_VENT} semanas). En cambio, cada ${PLZ_N} batallas en torneos de plaza subes +1 en todas las stats y la experiencia de los torneos rinde mucho más (llevas ${(S.plz || 0) % PLZ_N}/${PLZ_N}).</p><p style="font-weight:600">¿Estás seguro de que quieres entrenar?</p><button class="btn spray block" data-a="ent-si">Sí, quiero entrenar</button><button class="btn ghost block" data-a="tab" data-t="plazas">Mejor voy a las plazas</button></div></div>` + desc;
-  return estado() + `<div class="sec"><h2>Entrenar</h2><p class="mute small" style="margin-bottom:6px">Entrenar se hace el mismo día (no gasta semanas) pero gasta moral en cada sesión. Para subir 1 punto de un stat hacen falta ${necesita()} sesiones (siempre lo mismo). En todo el juego (entrenando, torneos de plaza y circuitos) solo puedes subir ${trnMax()} puntos en cada stat por año, o sea cada ${TRN_VENT} semanas (hoy faltan ${trnFalta()} para que se renueve).${esDuro() ? ' Tu origen (' + ORIG[S.origen].n + ') es más difícil de entrenar: solo ' + TRN_DURO + ' puntos por stat al año y la fila muestra «entrenados 0/' + TRN_DURO + '» (los demás orígenes pueden ' + TRN_MAX + ').' : ''}${esSemi() ? ' Tu origen (' + ORIG[S.origen].n + ') solo deja subir ' + TRN_DURO + ' puntos por stat al año entrenando (la fila muestra «entrenados 0/' + TRN_DURO + '»), pero en total, con las plazas y circuitos, sigues pudiendo subir ' + TRN_MAX + ' al año.' : ''} Con la moral baja entrenas peor. Cada ${PLZ_N} batallas en torneos de plaza subes 1 punto en todas las stats (hasta 80).</p>
+  return estado() + (tallerX() > 1 ? `<div class="panel good stack-s" style="margin-top:10px"><span class="kicker">Taller de Acertijo</span><p>Tus entrenamientos rinden <b>×${tallerX()}</b>: quedan ${S.tal.fin - (S.wk || 0)} semanas.</p></div>` : '') + (sinMoralEnt() ? `<div class="panel bad stack-s" style="margin-top:10px"><span class="kicker">Sin ánimo</span><p><b>Tienes ${S.moral} de moral.</b> Con menos de ${MORAL_ENT} no puedes seguir entrenando: descansa una semana (+22 de moral) para volver a entrenar.</p></div>` : '') + `<div class="sec"><h2>Entrenar</h2><p class="mute small" style="margin-bottom:6px">Entrenar se hace el mismo día (no gasta semanas) pero gasta moral en cada sesión: con menos de ${MORAL_ENT} de moral ya no puedes entrenar y tienes que descansar. Para subir 1 punto de un stat hacen falta ${necesita()} sesiones (siempre lo mismo). En todo el juego (entrenando, torneos de plaza y circuitos) solo puedes subir ${trnMax()} puntos en cada stat por año, o sea cada ${TRN_VENT} semanas (hoy faltan ${trnFalta()} para que se renueve).${esDuro() ? ' Tu origen (' + ORIG[S.origen].n + ') es más difícil de entrenar: solo ' + TRN_DURO + ' puntos por stat al año y la fila muestra «entrenados 0/' + TRN_DURO + '» (los demás orígenes pueden ' + TRN_MAX + ').' : ''}${esSemi() ? ' Tu origen (' + ORIG[S.origen].n + ') solo deja subir ' + TRN_DURO + ' puntos por stat al año entrenando (la fila muestra «entrenados 0/' + TRN_DURO + '»), pero en total, con las plazas y circuitos, sigues pudiendo subir ' + TRN_MAX + ' al año.' : ''} Con la moral baja entrenas peor. Cada ${PLZ_N} batallas en torneos de plaza subes 1 punto en todas las stats (hasta 80).</p>
   <div class="panel stack-s" style="margin-top:10px">` + STATS.map(s => {
     const v = S.stats[s.k], nec = necesita(v), xp = (S.xp && S.xp[s.k]) || 0, tope = trnDe(s.k) >= trnMax() || trnEnt(s.k) >= trnEntMax();
     return `<div class="sr"><div class="n">${s.n}${S.esp === s.k || S.esp2 === s.k ? '<em>tu fuerte</em>' : ''}${U.tr === s.k ? ' <span class="gain">+1 punto</span>' : ''}</div><div class="v">${v}</div><span class="meter thin"><i style="width:${v}%"></i></span>
-      <div class="acc"><span class="small mute">${tope ? (trnDe(s.k) >= trnMax() ? 'Tope del año: +' + trnMax() + '/' + trnMax() : 'Entrenados ' + trnEntMax() + '/' + trnEntMax() + ' este año (en el año ' + trnDe(s.k) + '/' + trnMax() + ')') + ' (se renueva en ' + trnFalta() + ' semanas)' : v >= 99 ? 'Máximo' : 'Progreso al siguiente punto: ' + xp.toFixed(1).replace('.', ',') + ' / ' + nec + (esDuro() || esSemi() ? ' · entrenados ' + Math.min(trnEnt(s.k), trnEntMax()) + '/' + trnEntMax() + (esSemi() ? ' · en el año ' + trnDe(s.k) + '/' + trnMax() : '') : '')}</span><button class="btn sm" data-a="entrenar" data-k="${s.k}"${v >= 99 || tope ? ' disabled' : ''}>Entrenar</button></div></div>`;
+      <div class="acc"><span class="small mute">${tope ? (trnDe(s.k) >= trnMax() ? 'Tope del año: +' + trnMax() + '/' + trnMax() : 'Entrenados ' + trnEntMax() + '/' + trnEntMax() + ' este año (en el año ' + trnDe(s.k) + '/' + trnMax() + ')') + ' (se renueva en ' + trnFalta() + ' semanas)' : v >= 99 ? 'Máximo' : 'Progreso al siguiente punto: ' + xp.toFixed(1).replace('.', ',') + ' / ' + nec + (esDuro() || esSemi() ? ' · entrenados ' + Math.min(trnEnt(s.k), trnEntMax()) + '/' + trnEntMax() + (esSemi() ? ' · en el año ' + trnDe(s.k) + '/' + trnMax() : '') : '')}</span><button class="btn sm" data-a="entrenar" data-k="${s.k}"${v >= 99 || tope || sinMoralEnt() ? ' disabled' : ''}>Entrenar</button></div></div>`;
   }).join('') + `</div></div>
   ` + desc;
 }
@@ -4630,7 +4952,7 @@ function tCircuitos() {
     const tag = { curso: '<span class="tag fill">En curso</span>', ocupado: '<span class="tag mute">Termina tu torneo</span>', bloqueado: `<span class="tag lose">${c.id === 'fu' ? fuTagReq() : c.id === 'fms' ? 'Clasifica ganando el Ascenso o siendo top del ranking de ascenso' : c.id === 'bazooka' ? 'Dtoke te llama para el Draft con ' + BZ_PLAZAS + ' torneos ganados en plaza (llevas ' + torneosPlaza() + ') o ' + BZ_FIN + ' finales seguidas (llevas ' + (S.finRacha || 0) + '; si en un torneo no llegas a la final, vuelve a 0)' : 'Requiere ' + c.req + ' de Respeto'}</span>`, espera: c.id === 'fu' ? `<span class="tag warn">${fuTagEspera()}</span>` : c.id === 'redbull' ? `<span class="tag warn">${rbEsperaTxt()}</span>` : '<span class="tag warn">Próxima temporada</span>', listo: '<span class="tag win">Disponible</span>', convocado: rbiTag(e), rbi: rbiTag(e) }[e];
     return `<div class="panel stack-s lg-card">${lgBg(logoK(c.n))}<div class="row between"><h3>${plz(c.n)}</h3>${ganados ? `<span class="tag fill">${ganados} título${ganados > 1 ? 's' : ''}</span>` : ''}</div>
       <p class="small">${c.d}</p>${c.id === 'fmsa' ? ascNota() : c.id === 'fms' && S.fmsQ ? '<p class="small"><b>Clasificado</b> a FMS por el Ascenso.</p>' : ''}${c.id === 'fu' ? '' : `<p class="small mute">Media recomendada: ${c.rec} · ${nFases(c)} fase${nFases(c) > 1 ? 's' : ''} · al cerrar la temporada sube stats hasta ${c.cap}</p>`}
-      <div class="row between wrap-r">${tag}${e === 'listo' && c.id !== 'redbull' && c.id !== 'fu' ? `<button class="btn sm" data-a="inscribir" data-c="${c.id}">Inscribirme</button>` : ''}</div>${c.id === 'fu' ? fuCard() : ''}${c.id === 'redbull' ? (e === 'listo' ? rbBotones() : e === 'espera' ? rbEsperaNota() : e === 'convocado' || e === 'rbi' ? rbiCard(e) : '') + rbUltimo() : ''}</div>` + (c.id === 'bazooka' ? bzlCard() : '');
+      <div class="row between wrap-r">${tag}${e === 'listo' && c.id !== 'redbull' && c.id !== 'fu' ? `<button class="btn sm" data-a="inscribir" data-c="${c.id}">Inscribirme · ${pesos(COSTO_INSC)}</button>` : ''}</div>${c.id === 'fu' ? fuCard() : ''}${c.id === 'redbull' ? (e === 'listo' ? rbBotones() : e === 'espera' ? rbEsperaNota() : e === 'convocado' || e === 'rbi' ? rbiCard(e) : '') + rbUltimo() : ''}</div>` + (c.id === 'bazooka' ? bzlCard() : '');
   }).join('');
   return h + '</div></div>';
 }
@@ -4717,8 +5039,9 @@ function cartelTabla(F) {
   return `<section class="cartel" aria-label="Clasificación de la liga, fecha ${t.fi}"><header class="ca-cab"><span class="ca-k">Liga de ${esc(c.n)} · Edición ${t.ed}</span><h2 class="ca-tit">Clasificación · Fecha ${t.fi} de ${LIGA_FECHAS}</h2></header>
     <table class="ca-tabla"><thead><tr><th class="r"><span class="ca-oculto">Puesto</span></th><th class="n">Rapero</th><th>Gan.</th><th>Perd.</th><th>Fechas</th><th class="pt">Pts.</th></tr></thead><tbody>${t.filas.map((x, i) => `<tr${x.yo ? ' class="yo"' : ''}><td class="r${i < 3 ? ' ' + medalla[i] : ''}">${i + 1}</td><td class="n">${esc(x.aka)}${x.yo ? ' (tú)' : ''}</td><td>${x.v}</td><td>${x.d}</td><td>${x.a}</td><td class="pt"><b>${x.p}</b></td></tr>`).join('')}</tbody></table>
     <div class="ca-cuerpo"><h3 class="ca-h">Ganadores de cada fecha</h3><ul class="ca-gan">${t.gan.map(g => `<li><span>F${g.fi}</span><b>${esc(g.aka)}${g.yo ? ' (tú)' : ''}</b><i>${g.p} pts</i></li>`).join('')}</ul>
+    ${cupoCartel(t)}
     <p class="ca-pie">${t.campeon ? `🏆 Campeón de la liga: <b>${esc(top.aka)}</b>${top.yo ? ' (¡tú!)' : ''} con ${top.p} pts.` : `Lidera <b>${esc(top.aka)}</b>${top.yo ? ' (¡tú!)' : ''} con ${top.p} pts. Quedan ${resto} fecha${resto === 1 ? '' : 's'} para cerrar la liga.`}</p>
-    <p class="ca-ley">Gan. victorias · Perd. derrotas · Fechas: a cuántas fue · 3 pts por victoria y 1 por asistir. Cada fecha se juegan hasta ${LIGA_RONDAS} batallas.</p></div></section>`;
+    <p class="ca-ley">Gan. victorias · Perd. derrotas · Fechas: a cuántas fue · Puntos por competición: campeón 10 · final 8 · semifinal 6 · cuartos 4 · octavos 2 · si caes en los filtros, 0.</p></div></section>`;
 }
 function vTablaPend() {
   const F = LG().pend, t = ligaTabla(LG().t[F] || S.ciudad, F);
@@ -4731,7 +5054,7 @@ function tablaVista() {
 function tTabla() {
   if (!tablaSeccion()) return '';
   const L = LG(), falta = 10 - ((S.wk || 0) % 10), u = L.ult ? ligaTabla(L.t[L.ult] || S.ciudad, L.ult) : null;
-  return `<div class="sec"><h2>Tabla de puntos</h2><div class="panel stack-s"><p class="small">Cada 10 semanas se publica la tabla de la liga de tu ciudad con todos sus raperos: quién ganó cada fecha y quién lidera. Una liga son ${LIGA_FECHAS} fechas. Próxima tabla en <b>${falta} semana${falta === 1 ? '' : 's'}</b>.</p>
+  return `<div class="sec"><h2>Tabla de puntos</h2><div class="panel stack-s"><p class="small">Cada 10 semanas se publica la tabla de la liga de tu ciudad con todos sus raperos: quién ganó cada fecha y quién lidera. Una liga son ${LIGA_FECHAS} fechas. Cada competición reparte puntos según hasta dónde llegues: campeón 10, final 8, semifinal 6, cuartos 4, octavos 2 y 0 si caes en los filtros. Próxima tabla en <b>${falta} semana${falta === 1 ? '' : 's'}</b>.</p>
     ${u ? `<p class="small">Última: <b>fecha ${u.fi}</b> de la liga de ${esc(CIUDADES[u.cid].n)}. ${u.campeon ? 'Campeón' : 'Lidera'}: <b>${esc(u.filas[0].aka)}</b> (${u.filas[0].p} pts).</p><button class="btn ghost block" data-a="ver-tabla" data-f="${L.ult}">Ver la tabla de puntos</button>` : '<p class="small mute">Todavía no hay ninguna tabla publicada.</p>'}</div></div>`;
 }
 function tTablasOpcion() {
@@ -4758,7 +5081,7 @@ function vHub() {
   if (U.tuto != null) return vTuto();   // v127: el tutorial solo muestra, no toca la carrera
   if (S.lig && S.lig.pend) { if (tablaVer(S.lig.pend)) return vTablaPend(); S.lig.pend = null; }   // sin participar y con la opción apagada, no se muestra la tabla
   if (S.dvp && S.dvp.length) { const sv = vVideoListo(); if (sv) return sv; }   // situación: tu video de DEM está listo
-  const f = { plazas: tPlazas, entrenar: tEntrenar, circuitos: tCircuitos, raperos: tRaperos, extra: tExtra, perfil: tPerfil, tabla: tTablaTab, videos: tVideosTab }[U.tab];
+  const f = { plazas: tPlazas, entrenar: tEntrenar, trabajo: tTrabajo, circuitos: tCircuitos, raperos: tRaperos, extra: tExtra, perfil: tPerfil, tabla: tTablaTab, videos: tVideosTab }[U.tab];
   return `<main class="wrap con-nav">${rolOferta() ? '<div class="stack" style="margin-bottom:14px">' + panelRol() + '</div>' : ''}${msgHtml()}${U.vista ? vistaTorneo() || f() : f()}</main>`;
 }
 const navHtml = () => TABS.map(([k, n]) => `<button data-a="tab" data-t="${k}" aria-current="${U.tab === k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONOS[k]}</svg>${n}</button>`).join('');
@@ -4796,10 +5119,11 @@ function vBatalla() {
       <p class="small mute">${f8 ? 'Tú ' + st.mine + ' · nivel de la fase ' + st.theirs : 'Tú ' + st.mine + ' · ' + esc(o.aka) + ' ' + st.theirs}</p><div class="row between wrap-r">${v}<span class="tag ${dd > 0 ? 'win' : dd < 0 ? 'lose' : 'mute'}">${fmtPts(dd)} ${Math.abs(dd) === 1 ? 'punto' : 'puntos'}</span></div></div>
       <button class="btn block" data-a="b-next">Seguir</button>`;
   } else if (st.t === 'evento') {
-    h += (ctx.fu ? '' : escena(motivoEvento(st.ev), st.ev.t + B.i, { alt: 'Ilustración de la situación: ' + st.ev.t, plano: planoBatalla(B.ctx, motivoEvento(st.ev), B.i), txt: B.ctx.ronda })) + `<div class="panel tape fade stack-s"><span class="kicker">${st.replica ? (ctx.trio ? 'Repechaje de 3 · una barra más' : 'Réplica · una barra más') : 'Situación en la batalla' + (st.mar ? ' · ' + st.mar : '')}</span><h2>${st.ev.t}</h2><p>${st.ev.d}</p></div>`;
-    h += '<div class="list">' + st.ops.map((op, i) => opHtml(op, i, 'b-op', st.sel)).join('') + '</div>';
+    const mjOn = mjActivo('b', st);
+    h += (ctx.fu ? (mjOn ? mjFoto(MJ_VACIA) : '') : mjCap(escena(motivoEvento(st.ev), st.ev.t + B.i, { alt: 'Ilustración de la situación: ' + st.ev.t, plano: planoBatalla(B.ctx, motivoEvento(st.ev), B.i), txt: B.ctx.ronda }), mjOn)) + `<div class="panel tape fade stack-s"><span class="kicker">${st.replica ? (ctx.trio ? 'Repechaje de 3 · una barra más' : 'Réplica · una barra más') : 'Situación en la batalla' + (st.mar ? ' · ' + st.mar : '')}</span><h2>${st.ev.t}</h2><p>${st.ev.d}</p></div>`;
+    h += mjOn ? mjPanel(st.ops[U.mj.i].txt, st.ops[U.mj.i].ch) : (st.sel === null && !MJ_OFF ? MJ_AVISO : '') + '<div class="list">' + st.ops.map((op, i) => opHtml(op, i, 'b-op', st.sel)).join('') + '</div>';
     if (st.sel !== null) {
-      h += `<div class="panel ${st.ok ? 'good' : 'bad'} fade stack-s"><span class="tag ${st.ok ? 'win' : 'lose'}" style="align-self:flex-start">${st.ok ? 'Sale bien' : 'Sale mal'}</span><p style="font-size:18px;font-weight:600">${st.rtx}</p><p class="small mute">Tu ventaja: ${fmtPts(st.antes)} → <b>${fmtPts(st.despues)}</b> puntos</p></div><button class="btn block" data-a="b-next">Seguir</button>`;
+      h += `<div class="panel ${st.ok ? 'good' : 'bad'} fade stack-s"><span class="tag ${st.ok ? 'win' : 'lose'}" style="align-self:flex-start">${st.ok ? 'Sale bien' : 'Sale mal'}</span><p style="font-size:18px;font-weight:600">${st.rtx}</p>${st.mj ? '<p class="small">' + mjTxt(st.mj) + '</p>' : ''}<p class="small mute">Tu ventaja: ${fmtPts(st.antes)} → <b>${fmtPts(st.despues)}</b> puntos</p></div><button class="btn block" data-a="b-next">Seguir</button>`;
     }
   } else if (st.t === 'plano') {
     h += vFuPlano(st);
@@ -4871,6 +5195,9 @@ function tutoPasos() {
     { t: 'Entrenar', tx: [
       `Entrenar sube tus stats sin gastar semanas, pero gasta moral. Cada sesión suma progreso y con ${necesita()} de progreso subes 1 punto.`,
       `En todo el juego (entrenar, torneos de plaza y circuitos) solo puedes subir ${trnMax()} puntos por stat cada año (${TRN_VENT} semanas).${esDuro() ? ' Superdotado y reencarnación lo tienen más difícil: solo ' + TRN_DURO + ' (los demás roles, ' + TRN_MAX + ').' : ''}${esSemi() ? ' Oído perfecto y prodigio: entrenando solo ' + TRN_DURO + ' al año, pero en total siguen pudiendo subir ' + TRN_MAX + '.' : ''} Lo que más te hace crecer son las batallas de plaza.`] },
+    { t: 'Trabajo', tx: [
+      'Viajar e inscribirte a competir cuesta plata (en Copiapó, SDC e IDB son gratis si tienes menos de 18).',
+      'En Trabajo hay 50 pegas con vacantes que cambian cada mes. Trabajar pasa un mes y te paga, pero vuelves con menos nivel y en un mal momento.'] },
     { t: 'Circuitos', tx: [
       'Son las competencias grandes: Draft de Liga Bazooka, FMS Ascenso, FMS, Red Bull Batalla y FU. Cada una pide su respeto o sus títulos y se juega por ediciones.',
       'Aquí ves cuáles tienes listas, cuáles esperan y el torneo que está en curso.'] },
@@ -4902,7 +5229,7 @@ function render(top) {
   if (U.screen === 'ruleta') dibujaRueda();
   plGlowAjusta();
 }
-function irHub(tab) { U.screen = 'hub'; U.tab = tab || U.tab; U.plaza = U.tab === 'plazas' ? U.plaza : null; B = null; render(true); }
+function irHub(tab) { mjLimpia(); U.screen = 'hub'; U.tab = tab || U.tab; U.plaza = U.tab === 'plazas' ? U.plaza : null; B = null; render(true); }
 
 const ACT = {
   esp(d) { const f = String(d.k).startsWith('fn:') ? d.k.slice(3) : null; if (f && FUERTES_NUEVOS[f]) { U.draft.fn = f; U.draft.esp = FUERTES_NUEVOS[f].k; } else { U.draft.fn = null; U.draft.esp = d.k; } render(); },   // v136: fuertes nuevos (S.fn) sobre una estadística
@@ -4963,19 +5290,22 @@ const ACT = {
   'tuto-ant'() { if (U.tuto == null) return; U.tuto = Math.max(0, (U.tuto | 0) - 1); render(true); },
   'tuto-cierra'() { if (tutoObliga() && (U.tuto | 0) < tutoPasos().length - 1) return; U.tuto = null; tutoMarca(); render(true); },
   'tuto-ir'(d) { if (tutoObliga()) return; U.tuto = null; tutoMarca(); ACT.tab({ t: d.t }); },
-  tab(d) { if (tutoObliga()) return; U.tuto = null; U.vista = null; U.tab = d.t; U.plaza = null; U.viaje = false; U.msg = null; U.tr = null; U.chy = null; U.entOk = false; U.confNueva = false; U.reales = false; U.tabF = null; U.vid = null; U.dir.abierto = null; if (d.t === 'raperos') { U.dir.pais = U.dir.pais || S.pais; } render(true); },
+  tab(d) { if (tutoObliga()) return; U.tuto = null; U.vista = null; U.tab = d.t; U.plaza = null; U.viaje = false; U.msg = null; U.tr = null; U.chy = null; U.trab = null; U.entOk = false; U.confNueva = false; U.reales = false; U.tabF = null; U.vid = null; U.dir.abierto = null; if (d.t === 'raperos') { U.dir.pais = U.dir.pais || S.pais; } render(true); },
   plaza(d) { U.plaza = +d.i; U.chy = null; render(true); },
   'plaza-back'() { U.plaza = null; U.chy = null; render(); },
   viaje() { U.viaje = true; render(); },
   viajar(d) {
     const c = CIUDADES[d.c];
-    if (viajar(d.c)) { U.msg = `Llegas a <b>${esc(c.n)}</b>. Pasó una semana.`; U.plaza = null; U.viaje = false; U.dir.ciudad = d.c; }
+    const pasaje = c ? costoViaje(d.c) : 0;
+    if (viajar(d.c)) { U.msg = `Llegas a <b>${esc(c.n)}</b>. Pagaste ${pesos(pasaje)} de pasaje y pasó una semana.`; U.plaza = null; U.viaje = false; U.dir.ciudad = d.c; }
     else if (enTorneoPlaza()) U.msg = 'Estás en un torneo de plaza: hasta que termine solo puedes competir.';
+    else if (sinPlata(pasaje)) U.msg = SIN_PLATA(pasaje);
     render(true);
   },
   entrenar(d) {
     const r = entrenar(d.k);
     if (r.torneo) { U.msg = 'Estás en un torneo de plaza: hasta que termine solo puedes competir.'; render(); return; }
+    if (r.moral) { U.msg = `Con ${S.moral} de moral no puedes seguir entrenando: hace falta tener ${MORAL_ENT} o más. Descansa una semana (+22 de moral) y vuelves.`; aviso(`Sin moral para entrenar (${S.moral}/${MORAL_ENT}): descansa`); render(); return; }
     if (r.tope) { U.msg = r.topeEnt ? `Ya entrenaste ${trnEntMax()} puntos de ${STAT[d.k].n} este año (tu origen limita lo que se sube entrenando); con las plazas y circuitos puedes seguir subiendo hasta ${trnMax()}. Se renueva en ${trnFalta()} semanas.` : `Ya subiste ${trnMax()} puntos de ${STAT[d.k].n} en este período: se renueva en ${trnFalta()} semanas.`; aviso(r.topeEnt ? `Entrenados ${trnEntMax()}/${trnEntMax()} en ${STAT[d.k].n}: se renueva en ${trnFalta()} semanas` : `Tope del año en ${STAT[d.k].n}: se renueva en ${trnFalta()} semanas`); render(); return; }
     if (S.fin && !S.fin.visto) U.screen = 'fin';
     U.msg = `Entrenas ${STAT[d.k].n}: ${r.g ? '<b>¡+' + r.g + ' punto!</b>' : 'progreso ' + r.prog.toFixed(1).replace('.', ',') + ' / ' + r.nec}.`;
@@ -4984,8 +5314,19 @@ const ACT = {
     render(S.fin && !S.fin.visto);   // solo sube al inicio si se abre la pantalla final: si no, te quedas donde estabas
   },
   'ent-si'() { U.entOk = true; render(); },
+  'trab-ver'(d) { U.trab = +d.i; U.msg = null; render(); const p = document.getElementById('trab-ok'); if (p) p.scrollIntoView({ block: 'center' }); },
+  'trab-no'() { U.trab = null; render(); },
+  'tal-entra'() { if (tallerEntra()) U.msg = null; render(); },
+  'tal-op'(d) { const T = S.talb; if (!T || !T.turnos[T.i].ops[+d.i]) return; if (mjPide({ tipo: 't', i: +d.i })) return; tallerElige(+d.i, 0, ''); render(); mjVerRes(); },
+  'trab-si'(d) {
+    const r = trabajar(+d.i); U.trab = null;
+    if (!r) { U.msg = 'Ese trabajo ya no está disponible.'; render(); return; }
+    U.msg = `Trabajaste un mes de <b>${r.t[0]}</b>: <b>+${pesos(r.libre)}</b> (tienes ${pesos(S.plata)}). Volviste oxidado: ${r.perd.join(', ') || 'sin bajas'} (media ${r.ovr0} → <b>${r.ovr1}</b>) y estás en un <b>mal momento</b> por ${TRAB_MALO} semanas.`;
+    if (S.fin && !S.fin.visto) U.screen = 'fin';
+    render(true);
+  },
   descansar() { if (descansar() === false) { U.msg = 'Estás en un torneo de plaza: hasta que termine solo puedes competir.'; render(); return; } U.msg = 'Descansas una semana. <b>+22 de moral.</b>'; U.tr = null; render(); },
-  inscribir(d) { if (iniciarTorneo(d.c, d.ruta)) U.msg = `Te inscribes en <b>${CIRC[d.c].n}</b>.`; render(true); },
+  inscribir(d) { if (iniciarTorneo(d.c, d.ruta)) U.msg = `Te inscribes en <b>${CIRC[d.c].n}</b> (${pesos(COSTO_INSC)}).`; else if (sinPlata(COSTO_INSC)) U.msg = SIN_PLATA(COSTO_INSC); render(true); },
   'torneo-lucha'() { empezarTorneoBatalla(); U.screen = 'batalla'; render(true); },
   'dir-open'(d) { U.dir.abierto = U.dir.abierto === d.id ? null : d.id; if (U.reales) render(); else $('#dlista').innerHTML = listaDir(); },
   'guardar-ya'() { const ok = guardar(); aviso(ok ? '💾 <b>Partida guardada</b>' : 'No se pudo guardar en este navegador.'); render(); },
@@ -5030,18 +5371,13 @@ const ACT = {
   'b-next'() { bAvanza(); render(true); },
   'b-rps'(d) { bRps(d.s); render(); },
   'b-ord'(d) { bOrden(+d.k); render(); },
-  'b-op'(d) { bElige(+d.i); render(); },
+  'b-op'(d) { if (!mjPide({ tipo: 'b', i: +d.i })) { bElige(+d.i); render(); } },
   'b-rev'() { const st = B.pasos[B.i]; st.rev++; render(); },
   'b-salir'() { const c = B.ctx; if (c.pz && c.pzc === S.ciudad) U.plaza = c.pzPl; irHub(c.kind === 'torneo' && !c.pz ? 'circuitos' : 'plazas'); },
   /* torneo de plaza: chypher y entrada */
   'chy-abrir'(d) { U.chy = +d.i; render(); },
   'chy-cancela'() { U.chy = null; render(); },
-  'chy-elige'(d) {
-    const r = iniciarTorneoPlaza(S.ciudad, U.plaza, +d.g);
-    U.chy = null;
-    if (r) U.msg = r.ch ? `Chypher con <b>${r.ch.n} · ${esc(r.ch.t)}</b>: <b>${r.ok ? 'salió bien' : 'salió mal'}.</b> ${r.txt}<br><span class="small">Orden del chypher: ${chyOrden(S.ciudad, U.plaza)}</span>` : 'Te inscribes al torneo sin hacer chypher.';
-    render(true);
-  },
+  'chy-elige'(d) { if (+d.g >= 0 && CHYPHER[+d.g] && mjPide({ tipo: 'c', g: +d.g })) return; chyHecho(+d.g, 0, ''); },   // v150: con chypher, primero el minijuego
   /* situación entre rondas, llaves y ver batallas */
   'sit-llaves'() { U.vista = 'llaves'; U.vr = null; render(true); },
   'sit-bat'() { U.vista = 'batallas'; U.vr = null; render(true); },
@@ -5069,6 +5405,11 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
   if (!b || b.disabled) return;
   const f = ACT[b.dataset.a] || ACT_FU[b.dataset.a] || ACT_BZ[b.dataset.a]; if (f) f(b.dataset);
+});
+document.addEventListener('pointerdown', e => {   // v150: toque del minijuego (la capa sobre la foto)
+  const c = e.target.closest && e.target.closest('.mj-capa');
+  if (!c || !U.mj || U.mj.hecho) return;
+  e.preventDefault(); mjToca(e.clientX, e.clientY, c);
 });
 /* v117: en el hub los apartados (Plazas, Entrenar, Circuitos, Extra, Perfil, Tabla, Videos) se cambian deslizando el dedo hacia los lados:
    a la izquierda va al apartado siguiente y a la derecha al anterior. Solo cuenta un gesto horizontal, rápido y largo (no un scroll vertical),
@@ -5114,6 +5455,72 @@ document.addEventListener('change', e => {
   else if (id === 'dpais') { U.dir.pais = v; U.dir.ciudad = PAIS[v].ciudades[0].id; U.dir.abierto = null; U.dir.q = ''; render(); }
   else if (id === 'dciu') { U.dir.ciudad = v; U.dir.abierto = null; U.dir.q = ''; render(); }
 });
+/* v151: INTRO. Al abrir el juego el logo (TCPDB) se pinta como grafiti con aerosol, chorrea un poco y se va solo. v152: no se puede saltar. */
+/* NOVEDADES: resumen corto de la última actualización. Se muestra en la intro: CAMBIARLO EN CADA ACTUALIZACIÓN. */
+const NOVEDADES = [
+  'Minijuego: ¡perfecto! si tocas cuando el aro llega al punto',
+  'Trabajo: 50 pegas para juntar plata',
+  'Viajar e inscribirse ahora cuesta plata',
+  'Cupos a competencias grandes de otras ciudades',
+  'Taller de Acertijo en Centro Freestyle'
+];
+const LOGO_TCPDB = 'data:image/webp;base64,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';
+function intro() {
+  if (navigator.webdriver && !window.__INTRO) return;   // pruebas automáticas: sin intro
+  const el = document.createElement('div'); el.id = 'intro'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Tu carrera profesional de batallero (TCPDB)');
+  el.innerHTML = '<canvas id="in-cv"></canvas><div class="in-sub">Tu carrera profesional de batallero</div><div class="in-nov"><b>Lo nuevo</b><ul>' + NOVEDADES.map(t => `<li>${t}</li>`).join('') + '</ul></div>';
+  document.body.appendChild(el);
+  const cv = el.querySelector('#in-cv'), sub = el.querySelector('.in-sub'), nov = el.querySelector('.in-nov');
+  let fin = false, raf = 0;
+  const cierra = () => { if (fin) return; fin = true; cancelAnimationFrame(raf); el.classList.add('sale'); setTimeout(() => el.remove(), 520); };
+  setTimeout(cierra, 9500);   // seguro: pase lo que pase, la intro no se queda pegada
+  const img = new Image();
+  img.onerror = cierra;
+  img.onload = () => {
+    const W = img.naturalWidth, H = img.naturalHeight; cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d'), mk = document.createElement('canvas'); mk.width = W; mk.height = H;
+    const mc = mk.getContext('2d'), T_PINTA = 2400, T_FIN = 6700;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { ctx.drawImage(img, 0, 0); sub.classList.add('on'); nov.classList.add('on'); setTimeout(cierra, 3800); return; }
+    // gotas: salen del borde de abajo de los trazos más gruesos
+    const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; const tc = tmp.getContext('2d'); tc.drawImage(img, 0, 0);
+    const px = tc.getImageData(0, 0, W, H).data, tinta = (x, y) => px[(y * W + x) * 4 + 3] > 150, gotas = [];
+    for (let q = 0; q < 9; q++) {
+      const x0 = Math.round(W * (0.1 + q * 0.095 + Math.random() * 0.05));
+      for (let y = H - 2; y > H * 0.4; y--) { if (tinta(x0, y) && tinta(x0, y - 9)) { gotas.push({ x: x0, y: y - 2, len: 16 + Math.random() * 40, ini: T_PINTA * (0.55 + q * 0.07) + Math.random() * 200, w: 2.6 + Math.random() * 1.6 }); break; } }
+    }
+    const t0 = performance.now(); let ult = 0, subOk = false, novOk = false;
+    const frame = now => {
+      if (fin) return;
+      const t = now - t0, p = Math.min(1, t / T_PINTA), frente = (1 - Math.pow(1 - p, 1.5)) * (W + 160) - 80, yb = H * 0.5 + Math.sin(p * 17) * H * 0.34;
+      if (p < 1) {   // pinta: manchas y trazos que avanzan con el frente; solo se ve lo que cae sobre el logo
+        for (let k = 0; k < 34; k++) {
+          const bx = frente - Math.random() * 120 + 24, by = Math.random() * H, r = 9 + Math.random() * 17;
+          mc.globalAlpha = 0.55 + Math.random() * 0.45; mc.fillStyle = '#000'; mc.beginPath(); mc.arc(bx, by, r, 0, 6.2832); mc.fill();
+          if (k % 4 === 0) { mc.lineWidth = 6 + Math.random() * 12; mc.lineCap = 'round'; mc.strokeStyle = '#000'; mc.beginPath(); mc.moveTo(bx - 50, by); mc.lineTo(bx + 30, by + (Math.random() - 0.5) * 26); mc.stroke(); }
+        }
+        mc.globalAlpha = 1;
+      } else if (!ult) { ult = 1; mc.globalAlpha = 1; mc.fillStyle = '#000'; mc.fillRect(0, 0, W, H); }   // al terminar el barrido queda todo pintado
+      ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H); ctx.drawImage(img, 0, 0);
+      ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(mk, 0, 0); ctx.globalCompositeOperation = 'source-over';
+      if (p < 1) {   // niebla y gotitas del aerosol alrededor de la boquilla
+        const g = ctx.createRadialGradient(frente, yb, 0, frente, yb, 52); g.addColorStop(0, 'rgba(8,9,4,.3)'); g.addColorStop(1, 'rgba(8,9,4,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(frente, yb, 52, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = 'rgba(8,9,4,.55)'; for (let k = 0; k < 22; k++) { const a = Math.random() * 6.2832, d = Math.random() * 46; ctx.fillRect(frente + Math.cos(a) * d, yb + Math.sin(a) * d, 1.6, 1.6); }
+      }
+      gotas.forEach(g => {   // chorreaduras
+        const u = (t - g.ini) / 1000; if (u <= 0) return;
+        const l = g.len * (1 - Math.pow(1 - Math.min(1, u / 1.1), 2.2));
+        ctx.strokeStyle = '#0a0b05'; ctx.fillStyle = '#0a0b05'; ctx.lineWidth = g.w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(g.x, g.y); ctx.lineTo(g.x, g.y + l); ctx.stroke();
+        ctx.beginPath(); ctx.arc(g.x, g.y + l, g.w * 0.85, 0, 6.2832); ctx.fill();
+      });
+      if (t > T_PINTA + 150 && !subOk) { subOk = true; sub.classList.add('on'); }
+      if (t > T_PINTA + 650 && !novOk) { novOk = true; nov.classList.add('on'); }
+      if (t >= T_FIN) { cierra(); return; }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+  };
+  img.src = LOGO_TCPDB;
+}
 function boot() {
   U.fondo = fondoGuardado(); aplicaFondo(U.fondo);
   if (cargar()) { U.screen = S.fin && !S.fin.visto ? 'fin' : 'hub'; U.dir.pais = S.pais; U.dir.ciudad = S.ciudad; if (U.screen === 'hub' && !tutoVisto()) U.tuto = 0; }
@@ -5122,6 +5529,7 @@ function boot() {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (U.screen === 'ruleta') dibujaRueda(); });
 }
 boot();
+intro();
 
 
 </script>
